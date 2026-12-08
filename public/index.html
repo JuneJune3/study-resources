@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Resources</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  :root { --bg: #0a0a0c; --card: #111114; --border: #222; --text: #e5e5e5; --muted: #888; --accent: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+  .container { max-width: 700px; margin: 0 auto; padding: 2rem 1rem; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  h1 { font-size: 1.75rem; font-weight: 700; text-align: center; }
+  .subtitle { text-align: center; color: var(--muted); font-size: 0.85rem; }
+  .search-box { display: flex; gap: 0.5rem; }
+  .search-box input {
+    flex: 1; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.95rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: #555; }
+  .search-box button {
+    padding: 0.85rem 1.5rem; border-radius: 12px; border: none;
+    background: var(--accent); color: #000; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .search-box button:hover { background: #ddd; }
+  .search-box button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .frame-wrap {
+    flex: 1; min-height: 70vh; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); display: none;
+  }
+  .frame-wrap.active { display: block; }
+  .frame-wrap iframe { width: 100%; height: 100%; border: none; min-height: 70vh; }
+  .error { color: #f87171; font-size: 0.8rem; text-align: center; }
+  .loading { text-align: center; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="container" id="home">
+  <h1>📚 Study Resources</h1>
+  <p class="subtitle">Search for any educational resource</p>
+  <form class="search-box" id="searchForm">
+    <input type="text" id="urlInput" placeholder="Search or enter URL..." autofocus autocomplete="off">
+    <button type="submit" id="goBtn">Go</button>
+  </form>
+  <p class="error" id="error"></p>
+  <p class="loading" id="loading" style="display:none">Connecting...</p>
+</div>
+
+<div class="frame-wrap" id="frameWrap">
+  <iframe id="frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+</div>
+
+<script src="/uv/uv.bundle.js"></script>
+<script src="/uv/uv.config.js"></script>
+<script>
+(async () => {
+  const WISP_URL = window.__WISP_URL__ || "%%WISP_URL%%";
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("urlInput");
+  const frame = document.getElementById("frame");
+  const frameWrap = document.getElementById("frameWrap");
+  const errorEl = document.getElementById("error");
+  const loadingEl = document.getElementById("loading");
+  const homeEl = document.getElementById("home");
+
+  // Register service worker
+  try {
+    await navigator.serviceWorker.register("/uv/sw.js", { scope: __uv$config.prefix });
+  } catch (e) {
+    errorEl.textContent = "Service worker failed to register. Try a Chromium browser.";
+    return;
+  }
+
+  // Set up Epoxy transport
+  try {
+    const { BareMuxConnection } = await import("/baremux/index.js");
+    const conn = new BareMuxConnection("/baremux/worker.js");
+    await conn.setTransport("/epoxy/index.mjs", [{ wisp: WISP_URL }]);
+  } catch (e) {
+    errorEl.textContent = "Transport setup failed: " + e.message;
+    return;
+  }
+
+  function toUrl(input) {
+    try {
+      return new URL(input).toString();
+    } catch {
+      try {
+        const withProto = new URL("https://" + input);
+        if (withProto.hostname.includes(".")) return withProto.toString();
+      } catch {}
+      return "https://www.bing.com/search?q=" + encodeURIComponent(input);
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = input.value.trim();
+    if (!val) return;
+
+    errorEl.textContent = "";
+    loadingEl.style.display = "block";
+
+    const url = toUrl(val);
+    const proxied = __uv$config.prefix + __uv$config.encodeUrl(url);
+
+    frame.src = proxied;
+    frameWrap.classList.add("active");
+    homeEl.style.display = "none";
+
+    frame.onload = () => { loadingEl.style.display = "none"; };
+    frame.onerror = () => {
+      loadingEl.style.display = "none";
+      errorEl.textContent = "Failed to load page.";
+    };
+  });
+})();
+</script>
+</body>
+</html>
