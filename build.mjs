@@ -1,28 +1,46 @@
-import { cpSync, mkdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { createRequire } from "node:module";
+import { cpSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 
-const require = createRequire(import.meta.url);
 const dist = "dist";
 
 mkdirSync(join(dist, "uv"), { recursive: true });
 mkdirSync(join(dist, "epoxy"), { recursive: true });
 mkdirSync(join(dist, "baremux"), { recursive: true });
 
-// Copy UV files
-const uvPath = dirname(require.resolve("@titaniumnetwork-dev/ultraviolet/sw.js"));
+// Copy UV files - look directly in the package directory
+const uvBase = join("node_modules", "@titaniumnetwork-dev", "ultraviolet", "dist");
+const uvAlt = join("node_modules", "@titaniumnetwork-dev", "ultraviolet", "lib");
+const uvRoot = existsSync(uvBase) ? uvBase : existsSync(uvAlt) ? uvAlt : join("node_modules", "@titaniumnetwork-dev", "ultraviolet");
+
 for (const f of ["sw.js", "uv.bundle.js", "uv.config.js", "uv.handler.js"]) {
-  const src = join(uvPath, f);
-  if (existsSync(src)) cpSync(src, join(dist, "uv", f));
+  // Check dist/, lib/, and package root
+  for (const dir of [uvBase, uvAlt, join("node_modules", "@titaniumnetwork-dev", "ultraviolet")]) {
+    const src = join(dir, f);
+    if (existsSync(src)) {
+      cpSync(src, join(dist, "uv", f));
+      console.log(`  UV: ${f} from ${dir}`);
+      break;
+    }
+  }
 }
 
 // Copy Epoxy files
-const epoxyPath = dirname(require.resolve("@mercuryworkshop/epoxy-transport"));
-cpSync(epoxyPath, join(dist, "epoxy"), { recursive: true });
+const epoxyBase = join("node_modules", "@mercuryworkshop", "epoxy-transport", "dist");
+const epoxyAlt = join("node_modules", "@mercuryworkshop", "epoxy-transport");
+const epoxyDir = existsSync(epoxyBase) ? epoxyBase : epoxyAlt;
+if (existsSync(epoxyDir)) {
+  cpSync(epoxyDir, join(dist, "epoxy"), { recursive: true });
+  console.log(`  Epoxy: copied from ${epoxyDir}`);
+}
 
 // Copy BareMux files
-const bmPath = dirname(require.resolve("@mercuryworkshop/bare-mux/worker.js"));
-cpSync(bmPath, join(dist, "baremux"), { recursive: true });
+const bmBase = join("node_modules", "@mercuryworkshop", "bare-mux", "dist");
+const bmAlt = join("node_modules", "@mercuryworkshop", "bare-mux");
+const bmDir = existsSync(bmBase) ? bmBase : bmAlt;
+if (existsSync(bmDir)) {
+  cpSync(bmDir, join(dist, "baremux"), { recursive: true });
+  console.log(`  BareMux: copied from ${bmDir}`);
+}
 
 // Copy public folder
 cpSync("public", dist, { recursive: true });
