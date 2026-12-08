@@ -7,5 +7,5 @@ self.__uv$config = {
   client: "/uv/uv.bundle.js",
   bundle: "/uv/uv.bundle.js",
   config: "/uv/uv.config.js",
-  sw: "/uv/uv.handler.js",
+  sw: "/uv/uv.sw.js",
 };

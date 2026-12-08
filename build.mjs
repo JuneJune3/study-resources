@@ -12,7 +12,7 @@ const uvBase = join("node_modules", "@titaniumnetwork-dev", "ultraviolet", "dist
 const uvAlt = join("node_modules", "@titaniumnetwork-dev", "ultraviolet", "lib");
 const uvRoot = existsSync(uvBase) ? uvBase : existsSync(uvAlt) ? uvAlt : join("node_modules", "@titaniumnetwork-dev", "ultraviolet");
 
-for (const f of ["sw.js", "uv.bundle.js", "uv.config.js", "uv.handler.js"]) {
+for (const f of ["sw.js", "uv.bundle.js", "uv.config.js", "uv.handler.js", "uv.sw.js"]) {
   // Check dist/, lib/, and package root
   for (const dir of [uvBase, uvAlt, join("node_modules", "@titaniumnetwork-dev", "ultraviolet")]) {
     const src = join(dir, f);
