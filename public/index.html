@@ -3,58 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Study Resources</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<title>MathSpot</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; overflow: hidden; background: #0a0a0a; }
-  #loading {
-    position: fixed; inset: 0; z-index: 10;
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    background: #0a0a0a; color: #e5e5e5;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    gap: 1rem;
-  }
-  #loading.active { display: flex; }
-  #loading .spinner {
-    width: 32px; height: 32px; border: 3px solid #333; border-top-color: #fff;
-    border-radius: 50%; animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  #loading p { font-size: 0.85rem; color: #888; }
-  .error { color: #f87171; font-size: 0.85rem; }
-  iframe#site {
-    position: fixed; inset: 0; width: 100%; height: 100%; border: none; z-index: 1;
-  }
-  #search-ui {
-    position: fixed; inset: 0; z-index: 5;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: #0a0a0a; color: #e5e5e5;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    gap: 1.5rem; padding: 2rem;
-  }
-  #search-ui.hidden { display: none; }
-  #search-ui h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
-  #search-ui .sub { color: #888; font-size: 0.85rem; }
-  #search-ui form { display: flex; gap: 0.5rem; width: 100%; max-width: 600px; }
-  #search-ui input {
-    flex: 1; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #333;
-    background: #111; color: #e5e5e5; font-size: 0.95rem; outline: none;
-  }
-  #search-ui input:focus { border-color: #555; }
-  #search-ui button {
-    padding: 0.85rem 1.5rem; border-radius: 12px; border: none;
-    background: #fff; color: #000; font-weight: 600; font-size: 0.9rem; cursor: pointer;
-  }
-  #search-ui button:hover { background: #ddd; }
-  #back-btn {
-    position: fixed; top: 12px; left: 12px; z-index: 20;
-    width: 36px; height: 36px; border-radius: 50%; border: none;
-    background: rgba(0,0,0,0.7); color: #fff; font-size: 18px;
-    cursor: pointer; display: none; align-items: center; justify-content: center;
-    backdrop-filter: blur(4px);
-  }
-  #back-btn:hover { background: rgba(0,0,0,0.9); }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* Sidebar */
+.sidebar{width:220px;shrink:0;display:flex;flex-direction:column;gap:2px;padding:8px;border-right:1px solid #1a1a1e;background:#050507;overflow-y:auto}
+.nav-btn{display:flex;align-items:center;gap:12px;height:42px;border-radius:12px;padding:0 12px;width:100%;font-size:14px;cursor:pointer;border:none;background:transparent;color:#888;transition:all .15s}
+.nav-btn:hover,.nav-btn.active{background:#1a1a1e;color:#e5e5e5}
+.nav-btn svg{width:18px;height:18px;flex-shrink:0}
+.sidebar-spacer{flex:1}
+
+/* Main content */
+.main{flex:1;overflow-y:auto;position:relative;min-width:0}
+
+/* Home view */
+.home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:2rem;text-align:center}
+.home h1{font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:-0.03em;background:linear-gradient(to right,#fff,#fff,hsl(258,88%,68%));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+.home .sub{color:#888;font-size:.85rem;letter-spacing:.1em;margin-bottom:2.5rem}
+.search-bar{width:100%;max-width:850px;display:flex;align-items:center;gap:12px;border-radius:9999px;border:1px solid #1a1a1e;background:#0b0b10;padding:0 24px;height:64px;box-shadow:0 0 24px rgba(255,255,255,.08);transition:all .3s}
+.search-bar:focus-within{box-shadow:0 0 32px rgba(145,102,245,.2);border-color:rgba(145,102,245,.4)}
+.search-bar svg{color:#888;width:18px;height:18px;flex-shrink:0}
+.search-bar input{flex:1;background:transparent;border:none;font-size:1rem;color:#e5e5e5;outline:none}
+.search-bar input::placeholder{color:#555}
+.search-bar kbd{font-size:11px;color:#666;border:1px solid #333;border-radius:4px;padding:2px 6px}
+.quick-btns{display:flex;gap:2.5rem;margin-top:3rem}
+.quick-btn{display:flex;flex-direction:column;align-items:center;gap:12px;color:#888;cursor:pointer;border:none;background:transparent;transition:all .2s}
+.quick-btn:hover{color:#e5e5e5}
+.quick-btn .icon-circle{width:72px;height:72px;border-radius:50%;border:1px solid #1a1a1e;background:#0b0b10;display:grid;place-items:center;transition:all .3s}
+.quick-btn:hover .icon-circle{border-color:rgba(145,102,245,.5);box-shadow:0 0 20px rgba(145,102,245,.15);transform:scale(1.05)}
+.quick-btn span:last-child{font-size:.85rem}
+
+/* Games view */
+.games-view{max-width:1100px;margin:0 auto;padding:3rem 1.5rem}
+.view-pill{font-family:monospace;display:inline-flex;align-items:center;gap:8px;background:#1a1a1e;border:1px solid #222;border-radius:9999px;color:#888;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:4px 12px;margin-bottom:1.25rem}
+.view-title{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:.5rem}
+.view-sub{color:#888;font-size:.875rem;margin-bottom:2rem}
+.cat-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:2rem}
+.cat-btn{border-radius:9999px;padding:6px 14px;font-size:12px;cursor:pointer;border:1px solid #222;background:#1a1a1e;color:#888;transition:all .15s}
+.cat-btn:hover{color:#e5e5e5}
+.cat-btn.active{background:hsl(258,88%,68%);color:#fff;border-color:hsl(258,88%,68%)}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.game-card{background:#1a1a1e;border:1px solid #222;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;transition:all .2s;cursor:pointer}
+.game-card:hover{border-color:#444;transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.game-card .favicon{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.game-card .favicon img{width:32px;height:32px;object-fit:contain}
+.game-card .name{font-size:12px;font-weight:500;text-align:center;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.game-card .cat{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em}
+.play-btn{background:hsl(258,88%,68%);color:#fff;border:none;border-radius:8px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.play-btn:hover{opacity:.85}
+
+/* Music view */
+.music-view{max-width:700px;margin:0 auto;padding:3rem 1.5rem}
+.music-search{display:flex;gap:8px;margin-bottom:2rem}
+.music-search input{flex:1;padding:10px 16px;border-radius:12px;border:1px solid #222;background:#111;color:#e5e5e5;font-size:.9rem;outline:none}
+.music-search input:focus{border-color:#444}
+.music-search button{padding:10px 20px;border-radius:12px;border:none;background:hsl(258,88%,68%);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
+.station,.track-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer;transition:background .15s}
+.station:hover,.track-item:hover{background:#1a1a1e}
+.station img,.track-item img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#222}
+.station .info,.track-item .info{flex:1;min-width:0}
+.station .info .title,.track-item .info .title{font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station .info .artist,.track-item .info .artist{font-size:.75rem;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-badge{font-size:10px;color:hsl(258,88%,68%);font-weight:600;letter-spacing:.08em}
+.track-badge{font-size:10px;color:#888;letter-spacing:.05em}
+.section-label{font-size:13px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.16em;margin:1.5rem 0 .75rem}
+
+/* Music player bar */
+.player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#111;border-top:1px solid #222;display:none;align-items:center;gap:12px;padding:8px 16px;height:64px}
+.player-bar.active{display:flex}
+.player-bar img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#222}
+.player-bar .info{flex:1;min-width:0}
+.player-bar .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar .info .artist{font-size:.7rem;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar button{width:36px;height:36px;border-radius:50%;border:none;background:#222;color:#e5e5e5;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.player-bar button:hover{background:#333}
+
+/* Browse view (proxy iframe) */
+.browse-view{position:fixed;inset:0;z-index:40;display:none}
+.browse-view.active{display:block}
+.browse-view iframe{width:100%;height:100%;border:none}
+#back-btn{position:fixed;top:12px;left:12px;z-index:50;width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#back-btn:hover{background:rgba(0,0,0,.9)}
+
+/* Loading overlay */
+#loading{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000;color:#e5e5e5;gap:1rem}
+#loading.active{display:flex}
+.spinner{width:32px;height:32px;border:3px solid #333;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading p{font-size:.85rem;color:#888}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{width:60px}
+  .nav-btn span:last-child{display:none}
+  .nav-btn{justify-content:center;padding:0}
+  .games-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .quick-btns{gap:1.5rem}
+}
 </style>
 </head>
 <body>
@@ -64,30 +117,109 @@
   <p id="status">Loading...</p>
 </div>
 
-<div id="search-ui">
-  <h1>📚 Study Resources</h1>
-  <p class="sub">Search or enter any URL</p>
-  <form id="searchForm">
-    <input type="text" id="urlInput" placeholder="Search or enter URL..." autofocus autocomplete="off">
-    <button type="submit">Go</button>
-  </form>
-  <p id="searchError" class="error"></p>
+<button id="back-btn" title="Back">&#8592;</button>
+
+<div class="app">
+  <aside class="sidebar">
+    <button class="nav-btn active" data-view="home">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-view="games">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
+      <span>Games</span>
+    </button>
+    <button class="nav-btn" data-view="music">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Music</span>
+    </button>
+    <div class="sidebar-spacer"></div>
+  </aside>
+
+  <main class="main" id="main-content">
+    <!-- HOME -->
+    <div class="home" id="view-home">
+      <h1>mathspot</h1>
+      <p class="sub">Games &middot; Music &middot; Browse &middot; All in one place</p>
+      <form class="search-bar" id="searchForm">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="urlInput" placeholder="Search or enter any URL..." autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+      <p id="searchError" style="color:#f87171;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="quick-btns">
+        <button class="quick-btn" data-view="games">
+          <span class="icon-circle">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
+          </span>
+          <span>Games</span>
+        </button>
+        <button class="quick-btn" data-view="music">
+          <span class="icon-circle">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <span>Music</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- GAMES -->
+    <div class="games-view" id="view-games" style="display:none">
+      <div style="text-align:center">
+        <span class="view-pill">Gaming</span>
+        <h1 class="view-title">Ready to play?</h1>
+        <p class="view-sub">A huge selection of games</p>
+      </div>
+      <div class="cat-filters" id="catFilters"></div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+
+    <!-- MUSIC -->
+    <div class="music-view" id="view-music" style="display:none">
+      <div style="text-align:center">
+        <span class="view-pill">Music</span>
+        <h1 class="view-title">Music</h1>
+        <p class="view-sub">Radio stations and song search</p>
+      </div>
+      <div class="music-search">
+        <input type="text" id="musicQuery" placeholder="Search any song or artist...">
+        <button id="musicSearchBtn">Search</button>
+      </div>
+      <div class="section-label">Radio Stations</div>
+      <div id="stationsList"></div>
+      <div id="searchResults"></div>
+    </div>
+  </main>
 </div>
 
-<button id="back-btn" title="Back to search">←</button>
+<!-- Music player bar -->
+<div class="player-bar" id="playerBar">
+  <img id="playerArt" src="" alt="">
+  <div class="info">
+    <div class="title" id="playerTitle"></div>
+    <div class="artist" id="playerArtist"></div>
+  </div>
+  <button id="playerPrev" title="Previous">&#9664;</button>
+  <button id="playerToggle" title="Play/Pause">&#9654;</button>
+  <button id="playerNext" title="Next">&#9654;</button>
+  <button id="playerClose" title="Stop">&times;</button>
+</div>
+
+<!-- Browse overlay -->
+<div class="browse-view" id="browseView"></div>
 
 <script src="/uv/uv.bundle.js"></script>
 <script src="/uv/uv.config.js"></script>
 <script>
 (async () => {
+  // ===== PROXY SETUP =====
   const WISP_URL = window.__WISP_URL__ || "wss://wisp-relay-production-193a5569.up.railway.app/";
   const statusEl = document.getElementById("status");
   const loadingEl = document.getElementById("loading");
-  const searchUI = document.getElementById("search-ui");
-  const backBtn = document.getElementById("back-btn");
   const errorEl = document.getElementById("searchError");
+  const backBtn = document.getElementById("back-btn");
+  const browseView = document.getElementById("browseView");
 
-  // Register service worker
   loadingEl.classList.add("active");
   statusEl.textContent = "Setting up...";
   try {
@@ -97,8 +229,6 @@
     errorEl.textContent = "Service worker failed. Try a Chromium browser.";
     return;
   }
-
-  // Set up Epoxy transport
   try {
     const { BareMuxConnection } = await import("/baremux/index.mjs");
     const conn = new BareMuxConnection("/baremux/worker.js");
@@ -112,16 +242,11 @@
 
   function navigate(url) {
     loadingEl.classList.add("active");
-    searchUI.classList.add("hidden");
     statusEl.textContent = "Opening site...";
     errorEl.textContent = "";
     const proxied = __uv$config.prefix + __uv$config.encodeUrl(url);
-
-    const existing = document.getElementById("site");
-    if (existing) existing.remove();
-
+    browseView.innerHTML = "";
     const iframe = document.createElement("iframe");
-    iframe.id = "site";
     iframe.src = proxied;
     iframe.sandbox = "allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-downloads";
     iframe.allow = "fullscreen; gamepad; autoplay";
@@ -129,30 +254,24 @@
       loadingEl.classList.remove("active");
       backBtn.style.display = "flex";
     };
-    iframe.onerror = () => {
-      statusEl.innerHTML = '<span class="error">Failed to load.</span>';
-    };
-    document.body.appendChild(iframe);
+    iframe.onerror = () => { statusEl.innerHTML = '<span style="color:#f87171">Failed to load.</span>'; };
+    browseView.appendChild(iframe);
+    browseView.classList.add("active");
   }
 
-  function showSearch() {
-    const existing = document.getElementById("site");
-    if (existing) existing.remove();
-    searchUI.classList.remove("hidden");
+  function closeBrowse() {
+    browseView.classList.remove("active");
+    browseView.innerHTML = "";
     backBtn.style.display = "none";
-    document.getElementById("urlInput").focus();
   }
+  backBtn.addEventListener("click", closeBrowse);
 
   function toUrl(input) {
     try { return new URL(input).toString(); } catch {}
-    try {
-      const withProto = new URL("https://" + input);
-      if (withProto.hostname.includes(".")) return withProto.toString();
-    } catch {}
+    try { const u = new URL("https://" + input); if (u.hostname.includes(".")) return u.toString(); } catch {}
     return "https://www.google.com/search?q=" + encodeURIComponent(input);
   }
 
-  // Search form handler
   document.getElementById("searchForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const val = document.getElementById("urlInput").value.trim();
@@ -160,16 +279,239 @@
     navigate(toUrl(val));
   });
 
-  // Back button
-  backBtn.addEventListener("click", showSearch);
-
-  // Check for ?url= param — if present, auto-navigate
+  // Auto-navigate if ?url= param
   const params = new URLSearchParams(window.location.search);
   const urlParam = params.get("url");
-  if (urlParam) {
-    navigate(urlParam);
+  if (urlParam) navigate(urlParam);
+
+  // ===== VIEW SWITCHING =====
+  const views = ["home", "games", "music"];
+  const navBtns = document.querySelectorAll("[data-view]");
+  function showView(name) {
+    views.forEach(v => {
+      const el = document.getElementById("view-" + v);
+      if (el) el.style.display = v === name ? "" : "none";
+    });
+    navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    document.getElementById("main-content").scrollTop = 0;
   }
-  // Otherwise show search UI (already visible by default)
+  navBtns.forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+  // Keyboard shortcut
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
+      e.preventDefault();
+      showView("home");
+      document.getElementById("urlInput").focus();
+    }
+    if (e.key === "Escape" && browseView.classList.contains("active")) closeBrowse();
+  });
+
+  // ===== GAMES =====
+  const GAMES = [
+    {n:"Jumpcade",u:"jumpcade.com",c:"Cloud & platforms"},
+    {n:"Moto X3M",u:"crazygames.com/game/moto-x3m",c:"Racing"},
+    {n:"Drive Mad",u:"poki.com/en/g/drive-mad",c:"Racing"},
+    {n:"Drift Boss",u:"poki.com/en/g/drift-boss",c:"Racing"},
+    {n:"Eggy Car",u:"poki.com/en/g/eggy-car",c:"Racing"},
+    {n:"Subway Surfers",u:"poki.com/en/g/subway-surfers",c:"Racing"},
+    {n:"Temple Run 2",u:"poki.com/en/g/temple-run-2",c:"Racing"},
+    {n:"Stickman Hook",u:"poki.com/en/g/stickman-hook",c:"Racing"},
+    {n:"Tunnel Rush",u:"poki.com/en/g/tunnel-rush",c:"Racing"},
+    {n:"Slope",u:"crazygames.com/game/slope",c:"Racing"},
+    {n:"Geometry Dash",u:"crazygames.com/game/geometry-dash",c:"Racing"},
+    {n:"Run 3",u:"crazygames.com/game/run-3",c:"Racing"},
+    {n:"Drift Hunters",u:"crazygames.com/game/drift-hunters",c:"Racing"},
+    {n:"Crossy Road",u:"poki.com/en/g/crossy-road",c:"Racing"},
+    {n:"Level Devil",u:"poki.com/en/g/level-devil",c:"Racing"},
+    {n:"Agar.io",u:"agar.io",c:"Multiplayer"},
+    {n:"Slither.io",u:"slither.io",c:"Multiplayer"},
+    {n:"Krunker",u:"krunker.io",c:"Multiplayer"},
+    {n:"Shell Shockers",u:"crazygames.com/game/shellshockersio",c:"Multiplayer"},
+    {n:"Smash Karts",u:"crazygames.com/game/smash-karts",c:"Multiplayer"},
+    {n:"Bloxd.io",u:"bloxd.io",c:"Multiplayer"},
+    {n:"1v1.LOL",u:"1v1.lol",c:"Multiplayer"},
+    {n:"Paper.io 2",u:"crazygames.com/game/paper-io-2",c:"Multiplayer"},
+    {n:"Hole.io",u:"crazygames.com/game/hole-io",c:"Multiplayer"},
+    {n:"TETR.IO",u:"tetr.io",c:"Multiplayer"},
+    {n:"Skribbl.io",u:"skribbl.io",c:"Multiplayer"},
+    {n:"Basket Random",u:"crazygames.com/game/basket-random",c:"Multiplayer"},
+    {n:"Retro Bowl",u:"poki.com/en/g/retro-bowl",c:"Sports"},
+    {n:"Retro Bowl College",u:"poki.com/en/g/retro-bowl-college",c:"Sports"},
+    {n:"Basketball Stars",u:"poki.com/en/g/basketball-stars",c:"Sports"},
+    {n:"Basketball Legends",u:"crazygames.com/game/basketball-legends-2020",c:"Sports"},
+    {n:"Football Legends",u:"crazygames.com/game/football-legends",c:"Sports"},
+    {n:"8 Ball Pool",u:"crazygames.com/game/8-ball-pool",c:"Sports"},
+    {n:"Little Alchemy 2",u:"littlealchemy2.com",c:"Adventure"},
+    {n:"Monkey Mart",u:"poki.com/en/g/monkey-mart",c:"Adventure"},
+    {n:"Bad Ice-Cream",u:"crazygames.com/game/bad-ice-cream",c:"Adventure"},
+    {n:"Fireboy & Watergirl",u:"crazygames.com/game/fireboy-and-watergirl-forest-temple",c:"Adventure"},
+    {n:"Getting Over It",u:"poki.com/en/g/getting-over-it",c:"Adventure"},
+    {n:"Eaglercraft",u:"eaglercraft.com",c:"Adventure"},
+    {n:"2048",u:"play2048.co",c:"Puzzle"},
+    {n:"Watermelon Game",u:"poki.com/en/g/watermelon-game",c:"Puzzle"},
+    {n:"Cookie Clicker",u:"orteil.dashnet.org/cookieclicker",c:"Puzzle"},
+    {n:"Friday Night Funkin'",u:"crazygames.com/game/friday-night-funkin",c:"Puzzle"},
+    {n:"Google Snake",u:"google.com/fbx?fbx=snake_arcade",c:"Puzzle"},
+    {n:"Chess",u:"chess.com/play/computer",c:"Puzzle"},
+    {n:"Wordle",u:"nytimes.com/games/wordle",c:"Puzzle"},
+    {n:"Tetris",u:"tetris.com/play-tetris",c:"Puzzle"},
+    {n:"Roblox",u:"roblox.com",c:"Cloud & platforms"},
+    {n:"Poki",u:"poki.com",c:"Cloud & platforms"},
+    {n:"CrazyGames",u:"crazygames.com",c:"Cloud & platforms"},
+    {n:"Coolmath Games",u:"coolmathgames.com",c:"Cloud & platforms"},
+    {n:"GeForce NOW",u:"play.geforcenow.com",c:"Cloud & platforms"},
+    {n:"Xbox Cloud",u:"xbox.com/play",c:"Cloud & platforms"},
+    {n:"Now.gg",u:"now.gg",c:"Cloud & platforms"},
+    {n:"Happy Wheels",u:"totaljerkface.com/happy_wheels.tjf",c:"More"},
+    {n:"Bonk.io",u:"bonk.io",c:"More"},
+    {n:"Venge.io",u:"venge.io",c:"More"},
+    {n:"Suroi",u:"suroi.io",c:"More"},
+    {n:"Pac-Man",u:"freepacman.org",c:"More"},
+    {n:"Bloons TD 5",u:"poki.com/en/g/bloons-tower-defense-5",c:"More"},
+    {n:"Minecraft Classic",u:"classic.minecraft.net",c:"More"},
+  ];
+
+  const CATS = ["All", ...new Set(GAMES.map(g => g.c))];
+  let activeCat = "All";
+  const catFilters = document.getElementById("catFilters");
+  const gamesGrid = document.getElementById("gamesGrid");
+
+  function renderCats() {
+    catFilters.innerHTML = "";
+    CATS.forEach(c => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn" + (c === activeCat ? " active" : "");
+      btn.textContent = c;
+      btn.onclick = () => { activeCat = c; renderCats(); renderGames(); };
+      catFilters.appendChild(btn);
+    });
+  }
+
+  function renderGames() {
+    const list = activeCat === "All" ? GAMES : GAMES.filter(g => g.c === activeCat);
+    gamesGrid.innerHTML = "";
+    list.forEach(g => {
+      const card = document.createElement("div");
+      card.className = "game-card";
+      card.innerHTML = `
+        <div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div>
+        <div class="name">${g.n}</div>
+        <div class="cat">${g.c}</div>
+        <button class="play-btn">Play</button>
+      `;
+      card.querySelector(".play-btn").onclick = () => navigate("https://" + g.u);
+      gamesGrid.appendChild(card);
+    });
+  }
+  renderCats();
+  renderGames();
+
+  // ===== MUSIC =====
+  const STATIONS = [
+    {id:"groovesalad",title:"Lofi Study",artist:"24/7 radio - Groove Salad",art:"https://somafm.com/img3/groovesalad-400.jpg",src:"https://ice1.somafm.com/groovesalad-128-mp3"},
+    {id:"thetrip",title:"Synthwave",artist:"24/7 radio - The Trip",art:"https://somafm.com/img3/thetrip-400.jpg",src:"https://ice1.somafm.com/thetrip-128-mp3"},
+    {id:"lush",title:"Chillhop",artist:"24/7 radio - Lush",art:"https://somafm.com/img3/lush-400.jpg",src:"https://ice1.somafm.com/lush-128-mp3"},
+    {id:"beatblender",title:"Gaming Beats",artist:"24/7 radio - Beat Blender",art:"https://somafm.com/img3/beatblender-400.jpg",src:"https://ice1.somafm.com/beatblender-128-mp3"},
+    {id:"dronezone",title:"Deep Focus",artist:"24/7 radio - Drone Zone",art:"https://somafm.com/img3/dronezone-400.jpg",src:"https://ice1.somafm.com/dronezone-128-mp3"},
+    {id:"indiepop",title:"Indie Pop",artist:"24/7 radio - Indie Pop Rocks",art:"https://somafm.com/img3/indiepop-400.jpg",src:"https://ice1.somafm.com/indiepop-128-mp3"},
+  ];
+
+  const audio = new Audio();
+  audio.preload = "none";
+  audio.volume = 0.7;
+  let currentTrack = null;
+  let queue = [];
+  const playerBar = document.getElementById("playerBar");
+  const playerArt = document.getElementById("playerArt");
+  const playerTitle = document.getElementById("playerTitle");
+  const playerArtist = document.getElementById("playerArtist");
+  const playerToggle = document.getElementById("playerToggle");
+
+  function updatePlayer() {
+    if (!currentTrack) { playerBar.classList.remove("active"); return; }
+    playerBar.classList.add("active");
+    playerArt.src = currentTrack.art;
+    playerTitle.textContent = currentTrack.title;
+    playerArtist.textContent = currentTrack.artist;
+    playerToggle.innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
+  }
+
+  audio.addEventListener("playing", updatePlayer);
+  audio.addEventListener("pause", updatePlayer);
+  audio.addEventListener("ended", () => {
+    const i = queue.findIndex(t => t.id === currentTrack?.id);
+    if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]);
+    else updatePlayer();
+  });
+
+  function playTrack(track, q) {
+    currentTrack = track;
+    if (q) queue = q;
+    audio.src = track.src;
+    audio.play().catch(() => {});
+    updatePlayer();
+  }
+
+  playerToggle.onclick = () => { if (audio.paused) audio.play(); else audio.pause(); };
+  document.getElementById("playerPrev").onclick = () => {
+    const i = queue.findIndex(t => t.id === currentTrack?.id);
+    if (i > 0) playTrack(queue[i - 1]);
+  };
+  document.getElementById("playerNext").onclick = () => {
+    const i = queue.findIndex(t => t.id === currentTrack?.id);
+    if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]);
+  };
+  document.getElementById("playerClose").onclick = () => {
+    audio.pause(); audio.src = ""; currentTrack = null; updatePlayer();
+  };
+
+  // Render stations
+  const stationsList = document.getElementById("stationsList");
+  STATIONS.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "station";
+    div.innerHTML = `<img src="${s.art}" alt="" loading="lazy"><div class="info"><div class="title">${s.title}</div><div class="artist">${s.artist}</div></div><span class="live-badge">LIVE</span>`;
+    div.onclick = () => playTrack(s, STATIONS);
+    stationsList.appendChild(div);
+  });
+
+  // Music search
+  document.getElementById("musicSearchBtn").onclick = async () => {
+    const q = document.getElementById("musicQuery").value.trim();
+    if (!q) return;
+    const results = document.getElementById("searchResults");
+    results.innerHTML = '<div class="section-label">Searching...</div>';
+    try {
+      const [audius, itunes] = await Promise.all([
+        fetch("https://api.audius.co/v1/tracks/search?query=" + encodeURIComponent(q) + "&app_name=mathspot")
+          .then(r => r.ok ? r.json() : {data:[]}).then(j => (j.data||[]).filter(t=>t.is_streamable!==false).slice(0,10).map(t=>({
+            id:"au-"+t.id, title:t.title, artist:t.user?.name||"Unknown",
+            art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",
+            src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot", kind:"full"
+          }))).catch(()=>[]),
+        fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=10")
+          .then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({
+            id:"it-"+t.trackId, title:t.trackName, artist:t.artistName,
+            art:(t.artworkUrl100||"").replace("100x100","300x300"),
+            src:t.previewUrl, kind:"preview"
+          }))).catch(()=>[])
+      ]);
+      const tracks = [...itunes, ...audius];
+      if (!tracks.length) { results.innerHTML = '<div class="section-label">No results found</div>'; return; }
+      results.innerHTML = '<div class="section-label">Results</div>';
+      tracks.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "track-item";
+        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind === "full" ? "FULL" : "PREVIEW"}</span>`;
+        div.onclick = () => playTrack(t, tracks);
+        results.appendChild(div);
+      });
+    } catch { results.innerHTML = '<div class="section-label">Search failed</div>'; }
+  };
+  document.getElementById("musicQuery").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("musicSearchBtn").click();
+  });
 })();
 </script>
 </body>
