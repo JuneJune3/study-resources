@@ -7,14 +7,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; overflow: hidden; background: #000; }
+  html, body { height: 100%; overflow: hidden; background: #0a0a0a; }
   #loading {
     position: fixed; inset: 0; z-index: 10;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: #000; color: #e5e5e5;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: #0a0a0a; color: #e5e5e5;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     gap: 1rem;
   }
+  #loading.active { display: flex; }
   #loading .spinner {
     width: 32px; height: 32px; border: 3px solid #333; border-top-color: #fff;
     border-radius: 50%; animation: spin 0.8s linear infinite;
@@ -25,16 +26,15 @@
   iframe#site {
     position: fixed; inset: 0; width: 100%; height: 100%; border: none; z-index: 1;
   }
-  /* Search fallback UI */
   #search-ui {
     position: fixed; inset: 0; z-index: 5;
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    background: #000; color: #e5e5e5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #0a0a0a; color: #e5e5e5;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     gap: 1.5rem; padding: 2rem;
   }
-  #search-ui.active { display: flex; }
-  #search-ui h1 { font-size: 1.75rem; font-weight: 700; }
+  #search-ui.hidden { display: none; }
+  #search-ui h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
   #search-ui .sub { color: #888; font-size: 0.85rem; }
   #search-ui form { display: flex; gap: 0.5rem; width: 100%; max-width: 600px; }
   #search-ui input {
@@ -47,6 +47,14 @@
     background: #fff; color: #000; font-weight: 600; font-size: 0.9rem; cursor: pointer;
   }
   #search-ui button:hover { background: #ddd; }
+  #back-btn {
+    position: fixed; top: 12px; left: 12px; z-index: 20;
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: rgba(0,0,0,0.7); color: #fff; font-size: 18px;
+    cursor: pointer; display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  #back-btn:hover { background: rgba(0,0,0,0.9); }
 </style>
 </head>
 <body>
@@ -66,43 +74,47 @@
   <p id="searchError" class="error"></p>
 </div>
 
+<button id="back-btn" title="Back to search">←</button>
+
 <script src="/uv/uv.bundle.js"></script>
 <script src="/uv/uv.config.js"></script>
 <script>
 (async () => {
   const WISP_URL = window.__WISP_URL__ || "wss://wisp-relay-production-193a5569.up.railway.app/";
-  const DEFAULT_TARGET = "https://mathspot.lovable.app";
   const statusEl = document.getElementById("status");
   const loadingEl = document.getElementById("loading");
   const searchUI = document.getElementById("search-ui");
+  const backBtn = document.getElementById("back-btn");
+  const errorEl = document.getElementById("searchError");
 
-  // Check for ?url= param
-  const params = new URLSearchParams(window.location.search);
-  const urlParam = params.get("url");
-  const target = urlParam || DEFAULT_TARGET;
-
-  statusEl.textContent = "Registering service worker...";
+  // Register service worker
+  loadingEl.classList.add("active");
+  statusEl.textContent = "Setting up...";
   try {
     await navigator.serviceWorker.register("/uv/sw.js", { scope: __uv$config.prefix });
   } catch (e) {
-    statusEl.innerHTML = '<span class="error">Service worker failed. Try a Chromium browser.</span>';
+    loadingEl.classList.remove("active");
+    errorEl.textContent = "Service worker failed. Try a Chromium browser.";
     return;
   }
 
-  statusEl.textContent = "Setting up secure connection...";
+  // Set up Epoxy transport
   try {
     const { BareMuxConnection } = await import("/baremux/index.mjs");
     const conn = new BareMuxConnection("/baremux/worker.js");
     await conn.setTransport("/epoxy/index.mjs", [{ wisp: WISP_URL }]);
   } catch (e) {
-    statusEl.innerHTML = '<span class="error">Connection failed: ' + e.message + '</span>';
+    loadingEl.classList.remove("active");
+    errorEl.textContent = "Connection setup failed: " + e.message;
     return;
   }
+  loadingEl.classList.remove("active");
 
   function navigate(url) {
-    loadingEl.style.display = "flex";
-    searchUI.classList.remove("active");
+    loadingEl.classList.add("active");
+    searchUI.classList.add("hidden");
     statusEl.textContent = "Opening site...";
+    errorEl.textContent = "";
     const proxied = __uv$config.prefix + __uv$config.encodeUrl(url);
 
     const existing = document.getElementById("site");
@@ -113,9 +125,22 @@
     iframe.src = proxied;
     iframe.sandbox = "allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-downloads";
     iframe.allow = "fullscreen; gamepad; autoplay";
-    iframe.onload = () => { loadingEl.style.display = "none"; };
-    iframe.onerror = () => { statusEl.innerHTML = '<span class="error">Failed to load.</span>'; };
+    iframe.onload = () => {
+      loadingEl.classList.remove("active");
+      backBtn.style.display = "flex";
+    };
+    iframe.onerror = () => {
+      statusEl.innerHTML = '<span class="error">Failed to load.</span>';
+    };
     document.body.appendChild(iframe);
+  }
+
+  function showSearch() {
+    const existing = document.getElementById("site");
+    if (existing) existing.remove();
+    searchUI.classList.remove("hidden");
+    backBtn.style.display = "none";
+    document.getElementById("urlInput").focus();
   }
 
   function toUrl(input) {
@@ -124,7 +149,7 @@
       const withProto = new URL("https://" + input);
       if (withProto.hostname.includes(".")) return withProto.toString();
     } catch {}
-    return "https://www.bing.com/search?q=" + encodeURIComponent(input);
+    return "https://www.google.com/search?q=" + encodeURIComponent(input);
   }
 
   // Search form handler
@@ -135,8 +160,16 @@
     navigate(toUrl(val));
   });
 
-  // Auto-navigate to target
-  navigate(target);
+  // Back button
+  backBtn.addEventListener("click", showSearch);
+
+  // Check for ?url= param — if present, auto-navigate
+  const params = new URLSearchParams(window.location.search);
+  const urlParam = params.get("url");
+  if (urlParam) {
+    navigate(urlParam);
+  }
+  // Otherwise show search UI (already visible by default)
 })();
 </script>
 </body>
