@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathSpot</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="icon" href="/favicon.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -65,12 +65,19 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .game-card .gcat{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.08em}
 .play-btn{background:transparent;color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;transition:opacity .15s;padding:4px 0}
 .play-btn:hover{opacity:.7}
-.game-votes{display:flex;gap:12px;margin-top:2px}
-.game-votes button{background:transparent;border:none;color:#555;cursor:pointer;font-size:14px;transition:color .15s;padding:2px}
-.game-votes button:hover{color:#ccc}
+.game-votes{display:flex;gap:4px;margin-top:2px}
+.vote-btn{width:28px;height:28px;border-radius:6px;border:none;cursor:pointer;display:grid;place-items:center;transition:all .15s;font-size:14px}
+.vote-btn.like{background:transparent;color:#555}
+.vote-btn.like:hover{color:#ccc;background:rgba(255,255,255,.06)}
+.vote-btn.like.active{color:hsl(258,88%,68%);background:rgba(145,102,245,.12)}
+.vote-btn.dislike{background:transparent;color:#555}
+.vote-btn.dislike:hover{color:#ccc;background:rgba(255,255,255,.06)}
+.vote-btn.dislike.active{color:hsl(258,88%,68%);background:rgba(145,102,245,.12)}
 
-/* Music view */
-.music-view{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem}
+/* Music modal overlay */
+.music-overlay{position:fixed;inset:0;z-index:50;background:rgba(10,10,15,.92);backdrop-filter:blur(16px);display:none;flex-direction:column;overflow:hidden}
+.music-overlay.active{display:flex}
+.music-inner{max-width:700px;width:100%;margin:0 auto;padding:2rem 1.5rem;overflow-y:auto;flex:1}
 .music-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
 .music-header h1{font-size:1.5rem;font-weight:700}
 .mini-player-toggle{font-size:.8rem;color:#666;cursor:pointer;border:none;background:transparent;display:flex;align-items:center;gap:6px;transition:color .15s}
@@ -80,24 +87,50 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .music-search input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
 .music-search input:focus{border-color:rgba(255,255,255,.15)}
 .music-search button{padding:10px 20px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
-.station,.track-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
-.station:hover,.track-item:hover{background:rgba(255,255,255,.04)}
-.station.playing,.track-item.playing{background:rgba(145,102,245,.08)}
-.station img,.track-item img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#222}
-.station .info,.track-item .info{flex:1;min-width:0}
-.station .info .title,.track-item .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.station .info .artist,.track-item .info .artist{font-size:.72rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.live-badge{font-size:10px;color:hsl(258,88%,68%);font-weight:600;letter-spacing:.08em}
-.track-badge{font-size:10px;color:#666;letter-spacing:.05em}
+.track-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
+.track-item:hover{background:rgba(255,255,255,.04)}
+.track-item.playing{background:rgba(145,102,245,.08)}
+.track-item img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#222}
+.track-item .info{flex:1;min-width:0}
+.track-item .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-item .info .artist{font-size:.72rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-badge{font-size:10px;color:#666;letter-spacing:.05em;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.04)}
+.track-badge.full{color:hsl(258,88%,68%)}
 .track-play-btn{width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#ccc;font-size:12px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .track-play-btn:hover{background:rgba(255,255,255,.15)}
 .section-label{font-size:12px;font-weight:500;color:#555;text-transform:uppercase;letter-spacing:.18em;margin:1.5rem 0 .75rem}
+.music-empty{text-align:center;padding:3rem 1rem;color:#555}
+.music-empty svg{width:48px;height:48px;margin-bottom:1rem;opacity:.3}
+.music-empty p{font-size:.85rem}
+
+/* Music player bar */
+.player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,13,20,.95);border-top:1px solid rgba(255,255,255,.06);display:none;align-items:center;gap:12px;padding:8px 16px;height:60px;backdrop-filter:blur(12px)}
+.player-bar.active{display:flex}
+.player-bar img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#222}
+.player-bar .info{flex:1;min-width:0}
+.player-bar .info .title{font-size:.8rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar .info .artist{font-size:.68rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar button{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.06);color:#ccc;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.player-bar button:hover{background:rgba(255,255,255,.12)}
+.player-bar .play-toggle{background:rgba(255,255,255,.12);width:38px;height:38px}
+.player-bar .vol-slider{width:80px;height:4px;-webkit-appearance:none;appearance:none;background:#333;border-radius:2px;outline:none;cursor:pointer}
+.player-bar .vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
+.player-bar .seek-bar{flex:1;height:3px;-webkit-appearance:none;appearance:none;background:#333;border-radius:2px;outline:none;cursor:pointer}
+.player-bar .seek-bar::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:hsl(258,88%,68%);cursor:pointer}
+
+/* Music pill (mini player) */
+.music-pill{position:fixed;bottom:16px;right:16px;z-index:35;background:rgba(20,20,30,.95);border:1px solid rgba(255,255,255,.1);border-radius:9999px;padding:6px 14px 6px 6px;display:none;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(12px);transition:all .2s}
+.music-pill.active{display:flex}
+.music-pill:hover{border-color:rgba(145,102,245,.3);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.music-pill img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.music-pill .pill-title{font-size:.75rem;font-weight:500;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-pill .pill-btn{width:24px;height:24px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:10px;cursor:pointer;display:grid;place-items:center}
 
 /* Chat view */
 .chat-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem;display:flex;flex-direction:column;height:calc(100vh - 80px)}
 .chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:1rem 0}
 .chat-msg{padding:8px 14px;border-radius:12px;max-width:80%;font-size:.85rem;line-height:1.5;word-break:break-word}
-.chat-msg.self{align-self:flex-end;background:hsl(258,88%,66%);color:#fff}
+.chat-msg.self{align-self:flex-end;background:linear-gradient(135deg,hsl(258,88%,56%),hsl(280,80%,55%));color:#fff}
 .chat-msg.other{align-self:flex-start;background:rgba(255,255,255,.06);color:#ccc}
 .chat-msg .msg-name{font-size:.7rem;font-weight:600;margin-bottom:2px;opacity:.7}
 .chat-input-wrap{display:flex;gap:8px;padding-top:12px}
@@ -115,20 +148,30 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .blocker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .blocker-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);cursor:pointer;transition:all .15s;text-align:center}
 .blocker-card:hover{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
-.blocker-card.selected{border-color:rgba(145,102,245,.5);background:rgba(145,102,245,.08);box-shadow:0 0 16px rgba(145,102,245,.1)}
+.blocker-card.selected{border-color:#fff;background:#fff;box-shadow:0 0 16px rgba(255,255,255,.1)}
 .blocker-card .blocker-icon{font-size:20px;opacity:.6;height:24px;display:flex;align-items:center}
 .blocker-card.selected .blocker-icon{opacity:1}
 .blocker-card .blocker-name{font-size:11px;color:#999;font-weight:500;line-height:1.2}
-.blocker-card.selected .blocker-name{color:#fff}
+.blocker-card.selected .blocker-name{color:#111}
 .linkgen-options{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1rem}
 .linkgen-opt-label{font-size:11px;font-weight:600;color:#777;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
 .linkgen-opt-row{display:flex;gap:8px;align-items:center}
 .linkgen-domain{font-size:.8rem;color:#555;white-space:nowrap;flex-shrink:0}
 .linkgen-opt-row input[type="text"]{flex:1;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.82rem;outline:none}
 .linkgen-opt-row input[type="text"]::placeholder{color:#444}
-.generate-btn{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,hsl(258,88%,56%),hsl(280,80%,55%));color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:.5rem}
+.linkgen-checkbox{display:flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer;font-size:.82rem;color:#999}
+.linkgen-checkbox input{accent-color:hsl(258,88%,66%);width:16px;height:16px;cursor:pointer}
+.generate-btn{width:100%;padding:14px;border-radius:14px;border:none;background:#fff;color:#111;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:.75rem}
 .generate-btn:hover{opacity:.9}
+.generate-btn:disabled{opacity:.4;cursor:not-allowed}
 .generate-btn svg{width:18px;height:18px}
+.gen-result{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;margin-top:1rem;display:none}
+.gen-result.active{display:block}
+.gen-result-url{font-size:.82rem;color:hsl(258,88%,72%);word-break:break-all;margin-bottom:8px}
+.gen-result-actions{display:flex;gap:8px;align-items:center}
+.gen-result-actions button{font-size:12px;padding:6px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#ccc;cursor:pointer;transition:all .15s}
+.gen-result-actions button:hover{color:#fff;border-color:rgba(255,255,255,.15)}
+.bypass-badge{font-size:10px;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.05em}
 
 /* Generated links list */
 .gen-links-section{margin-top:2rem}
@@ -147,15 +190,16 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .gen-link-actions button.broken{border-color:rgba(248,113,113,.3);color:#f87171}
 .copied-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);color:#4ade80;padding:8px 20px;border-radius:10px;font-size:.8rem;z-index:100;display:none}
 
-/* Settings view */
-.settings-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
+/* Settings modal overlay */
+.settings-overlay{position:fixed;inset:0;z-index:50;background:rgba(10,10,15,.92);backdrop-filter:blur(16px);display:none;overflow-y:auto}
+.settings-overlay.active{display:block}
+.settings-inner{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
+.settings-close{position:fixed;top:16px;right:20px;z-index:51;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#ccc;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:all .15s}
+.settings-close:hover{background:rgba(255,255,255,.1);color:#fff}
+.settings-overlay.active ~ .settings-close{display:flex}
 .setting-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;margin-bottom:12px}
 .setting-card h3{font-size:.9rem;font-weight:600;margin-bottom:4px}
 .setting-card p{font-size:.75rem;color:#666;margin-bottom:12px}
-.cloak-options{display:flex;flex-wrap:wrap;gap:8px}
-.cloak-btn{padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#888;transition:all .15s}
-.cloak-btn:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
-.cloak-btn.active{background:hsl(258,88%,66%);color:#fff;border-color:hsl(258,88%,66%)}
 .setting-toggle{display:flex;justify-content:space-between;align-items:center}
 .setting-toggle label{font-size:.85rem;color:#ccc}
 .toggle-switch{width:40px;height:22px;border-radius:11px;border:none;background:#333;cursor:pointer;position:relative;transition:background .2s}
@@ -163,16 +207,20 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .toggle-switch::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
 .toggle-switch.on::after{transform:translateX(18px)}
 
-/* Music player bar */
-.player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,13,20,.95);border-top:1px solid rgba(255,255,255,.06);display:none;align-items:center;gap:12px;padding:8px 16px;height:60px;backdrop-filter:blur(12px)}
-.player-bar.active{display:flex}
-.player-bar img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#222}
-.player-bar .info{flex:1;min-width:0}
-.player-bar .info .title{font-size:.8rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-bar .info .artist{font-size:.68rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-bar button{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.06);color:#ccc;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
-.player-bar button:hover{background:rgba(255,255,255,.12)}
-.player-bar .play-toggle{background:rgba(255,255,255,.12);width:38px;height:38px}
+/* Cloaking presets grid */
+.cloak-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cloak-preset{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);cursor:pointer;transition:all .15s}
+.cloak-preset:hover{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
+.cloak-preset.active{border-color:hsl(258,88%,66%);background:rgba(145,102,245,.08)}
+.cloak-preset img{width:20px;height:20px;border-radius:4px;object-fit:contain}
+.cloak-preset .cloak-name{font-size:12px;color:#999;font-weight:500}
+.cloak-preset.active .cloak-name{color:#fff}
+.custom-cloak{margin-top:12px}
+.custom-cloak-btn{width:100%;padding:10px;border-radius:10px;border:1px dashed rgba(255,255,255,.12);background:transparent;color:#666;font-size:12px;cursor:pointer;transition:all .15s}
+.custom-cloak-btn:hover{color:#ccc;border-color:rgba(255,255,255,.2)}
+.custom-cloak-fields{display:none;flex-direction:column;gap:8px;margin-top:8px}
+.custom-cloak-fields.active{display:flex}
+.custom-cloak-fields input{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.82rem;outline:none}
 
 /* Browse view (proxy iframe) */
 .browse-view{position:fixed;inset:0;z-index:40;display:none}
@@ -202,6 +250,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   .blocker-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
   .quick-btns{gap:1.5rem}
   .quick-btn .icon-circle{width:56px;height:56px}
+  .cloak-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -221,14 +270,14 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
       <span class="nav-label">Home</span>
     </button>
     <button class="nav-btn" data-view="chat">
-      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
       <span class="nav-label">Chat</span>
     </button>
     <button class="nav-btn" data-view="games">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
       <span class="nav-label">Games</span>
     </button>
-    <button class="nav-btn" data-view="music">
+    <button class="nav-btn" data-action="music">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span class="nav-label">Music</span>
     </button>
@@ -240,7 +289,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     <div class="sidebar-spacer"></div>
     <div class="sidebar-divider"></div>
 
-    <button class="nav-btn" data-view="settings">
+    <button class="nav-btn" data-action="settings">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span class="nav-label">Settings</span>
     </button>
@@ -268,7 +317,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
           </span>
           <span class="qlabel">Games</span>
         </button>
-        <button class="quick-btn" data-view="music">
+        <button class="quick-btn" data-action="music">
           <span class="icon-circle">
             <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </span>
@@ -276,7 +325,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
         </button>
         <button class="quick-btn" data-view="chat">
           <span class="icon-circle">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           </span>
           <span class="qlabel">Chat</span>
         </button>
@@ -287,7 +336,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     <div class="chat-view" id="view-chat" style="display:none">
       <div style="text-align:center">
         <span class="view-pill">Chat</span>
-        <h1 class="view-title">Chat Room</h1>
+        <h1 class="view-title">Chat rooms</h1>
         <p class="view-sub">Talk with others on this page</p>
       </div>
       <div class="chat-messages" id="chatMessages">
@@ -310,24 +359,6 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
       <div class="games-grid" id="gamesGrid"></div>
     </div>
 
-    <!-- MUSIC -->
-    <div class="music-view" id="view-music" style="display:none">
-      <div class="music-header">
-        <h1>Music</h1>
-        <button class="mini-player-toggle" id="miniPlayerToggle">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-          Mini player
-        </button>
-      </div>
-      <div class="music-search">
-        <input type="text" id="musicQuery" placeholder="Search any song or artist...">
-        <button id="musicSearchBtn">Search</button>
-      </div>
-      <div class="section-label">Radio Stations</div>
-      <div id="stationsList"></div>
-      <div id="searchResults"></div>
-    </div>
-
     <!-- LINK GENERATOR -->
     <div class="linkgen-view" id="view-linkgen" style="display:none">
       <h1 class="linkgen-title">School Link Generator</h1>
@@ -344,15 +375,29 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
       <div class="linkgen-options">
         <div class="linkgen-opt-label">Custom Path Ending (optional)</div>
         <div class="linkgen-opt-row">
-          <span class="linkgen-domain" id="currentDomain"></span>
+          <span class="linkgen-domain">study-site.pages.dev/</span>
           <input type="text" id="customPath" placeholder="leave blank for random disguise">
         </div>
+        <label class="linkgen-checkbox">
+          <input type="checkbox" id="tinyurlCheck">
+          Disguise with TinyURL
+        </label>
       </div>
 
       <button class="generate-btn" id="generateLinkBtn">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
         Generate School Bypass Link
       </button>
+
+      <div class="gen-result" id="genResult">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span class="bypass-badge">Bypass Active</span>
+        </div>
+        <div class="gen-result-url" id="genResultUrl"></div>
+        <div class="gen-result-actions">
+          <button id="copyResultBtn">Copy Link</button>
+        </div>
+      </div>
 
       <div class="gen-links-section" id="genLinksSection" style="display:none">
         <div class="gen-links-header">
@@ -362,49 +407,72 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
         <div id="genLinksList"></div>
       </div>
     </div>
+  </main>
+</div>
 
-    <!-- SETTINGS -->
-    <div class="settings-view" id="view-settings" style="display:none">
-      <div style="text-align:center">
-        <span class="view-pill">Settings</span>
-        <h1 class="view-title">Settings</h1>
-        <p class="view-sub">Customize your experience</p>
+<!-- Music overlay modal -->
+<div class="music-overlay" id="musicOverlay">
+  <div class="music-inner">
+    <div class="music-header">
+      <h1>Music</h1>
+      <button class="mini-player-toggle" id="miniPlayerToggle">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Mini player
+      </button>
+    </div>
+    <div class="music-search">
+      <input type="text" id="musicQuery" placeholder="Search any song or artist...">
+      <button id="musicSearchBtn">Search</button>
+    </div>
+    <div id="searchResults">
+      <div class="music-empty">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <p>Search for any song or artist to start listening</p>
       </div>
-      <div class="setting-card">
-        <h3>Low Performance Mode</h3>
-        <p>Turns off animations, blur and shadows for school or older devices</p>
-        <div class="setting-toggle">
-          <label>Enable low performance mode</label>
-          <button class="toggle-switch" id="lowPerfToggle"></button>
-        </div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings overlay modal -->
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem">
+      <h1 style="font-size:1.5rem;font-weight:700">Settings</h1>
+      <button id="settingsCloseBtn" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#ccc;font-size:16px;cursor:pointer;display:grid;place-items:center">&times;</button>
+    </div>
+
+    <div class="setting-card">
+      <h3>Low Performance Mode</h3>
+      <p>Turns off animations, blur and shadows for school or older devices</p>
+      <div class="setting-toggle">
+        <label>Enable low performance mode</label>
+        <button class="toggle-switch" id="lowPerfToggle"></button>
       </div>
-      <div class="setting-card">
-        <h3>Web Tab Cloaking</h3>
-        <p>Disguise this tab to look like a school-friendly site</p>
-        <div class="cloak-options" id="cloakOptions">
-          <button class="cloak-btn active" data-cloak="none">MathSpot (Default)</button>
-          <button class="cloak-btn" data-cloak="gdocs">Google Docs</button>
-          <button class="cloak-btn" data-cloak="classroom">Google Classroom</button>
-          <button class="cloak-btn" data-cloak="drive">Google Drive</button>
-          <button class="cloak-btn" data-cloak="canvas">Canvas</button>
-          <button class="cloak-btn" data-cloak="khan">Khan Academy</button>
-          <button class="cloak-btn" data-cloak="clever">Clever</button>
-          <button class="cloak-btn" data-cloak="edpuzzle">Edpuzzle</button>
-          <button class="cloak-btn" data-cloak="schoology">Schoology</button>
-          <button class="cloak-btn" data-cloak="iready">i-Ready</button>
-          <button class="cloak-btn" data-cloak="ixl">IXL Learning</button>
-        </div>
-      </div>
-      <div class="setting-card">
-        <h3>Panic Key</h3>
-        <p>Press ESC to quickly redirect to a safe page</p>
-        <div class="setting-toggle">
-          <label>Enable panic key (ESC)</label>
-          <button class="toggle-switch" id="panicToggle"></button>
+    </div>
+
+    <div class="setting-card">
+      <h3>Web Tab Cloaking</h3>
+      <p>Disguise this tab to look like a school-friendly site</p>
+      <div class="cloak-grid" id="cloakGrid"></div>
+      <div class="custom-cloak">
+        <button class="custom-cloak-btn" id="customCloakBtn">Use custom title &amp; icon</button>
+        <div class="custom-cloak-fields" id="customCloakFields">
+          <input type="text" id="customCloakTitle" placeholder="Custom tab title">
+          <input type="text" id="customCloakIcon" placeholder="Icon URL (favicon)">
+          <button style="padding:8px;border-radius:8px;border:none;background:hsl(258,88%,66%);color:#fff;font-size:.82rem;cursor:pointer;font-weight:600" id="applyCustomCloak">Apply</button>
         </div>
       </div>
     </div>
-  </main>
+
+    <div class="setting-card">
+      <h3>Panic Key</h3>
+      <p>Press ESC to quickly redirect to a safe page</p>
+      <div class="setting-toggle">
+        <label>Enable panic key (ESC)</label>
+        <button class="toggle-switch" id="panicToggle"></button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Music player bar -->
@@ -417,8 +485,16 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   <button id="playerPrev" title="Previous">&#9664;</button>
   <button id="playerToggle" class="play-toggle" title="Play/Pause">&#9654;</button>
   <button id="playerNext" title="Next">&#9654;</button>
+  <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="70">
   <button id="playerExpand" title="Expand">&#8599;</button>
   <button id="playerClose" title="Stop">&times;</button>
+</div>
+
+<!-- Music pill (floating mini player) -->
+<div class="music-pill" id="musicPill">
+  <img id="pillArt" src="" alt="">
+  <span class="pill-title" id="pillTitle"></span>
+  <button class="pill-btn" id="pillToggle">&#9654;</button>
 </div>
 
 <!-- Copied toast -->
@@ -505,20 +581,45 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   if (urlParam) navigate(urlParam);
 
   // ===== VIEW SWITCHING =====
-  const views = ["home", "chat", "games", "music", "linkgen", "settings"];
+  const views = ["home", "chat", "games", "linkgen"];
   const navBtns = document.querySelectorAll("[data-view]");
+
   function showView(name) {
+    // Close overlays when switching views
+    document.getElementById("musicOverlay").classList.remove("active");
+    document.getElementById("settingsOverlay").classList.remove("active");
     views.forEach(v => {
       const el = document.getElementById("view-" + v);
       if (el) el.style.display = v === name ? "" : "none";
     });
     document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    // Also clear active from action buttons
+    document.querySelectorAll(".sidebar .nav-btn[data-action]").forEach(b => b.classList.remove("active"));
     document.getElementById("main-content").scrollTop = 0;
   }
+
   navBtns.forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+  // Music & Settings open as modal overlays
+  document.querySelectorAll("[data-action='music']").forEach(b => {
+    b.addEventListener("click", () => {
+      document.getElementById("musicOverlay").classList.add("active");
+      document.getElementById("musicPill").classList.remove("active");
+    });
+  });
+  document.querySelectorAll("[data-action='settings']").forEach(b => {
+    b.addEventListener("click", () => {
+      document.getElementById("settingsOverlay").classList.add("active");
+    });
+  });
 
   document.getElementById("collapseBtn").addEventListener("click", () => {
     document.getElementById("sidebar").classList.toggle("collapsed");
+  });
+
+  // Settings close
+  document.getElementById("settingsCloseBtn").addEventListener("click", () => {
+    document.getElementById("settingsOverlay").classList.remove("active");
   });
 
   // Keyboard shortcuts
@@ -529,13 +630,43 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
       e.preventDefault(); showView("home"); document.getElementById("urlInput").focus();
     }
-    if (e.key === "Escape" && browseView.classList.contains("active")) { closeBrowse(); return; }
-    if (e.key === "Escape" && panicEnabled) { window.location.href = "https://docs.google.com"; }
+    if (e.key === "Escape") {
+      if (browseView.classList.contains("active")) { closeBrowse(); return; }
+      if (document.getElementById("musicOverlay").classList.contains("active")) {
+        document.getElementById("musicOverlay").classList.remove("active");
+        if (currentTrack) updateMusicPill();
+        return;
+      }
+      if (document.getElementById("settingsOverlay").classList.contains("active")) {
+        document.getElementById("settingsOverlay").classList.remove("active");
+        return;
+      }
+      if (panicEnabled) { window.location.href = "https://classroom.google.com"; }
+    }
   });
 
-  // ===== GAMES =====
+  // ===== GAMES (96 games from OG mathspot) =====
   const GAMES = [
     {n:"Jumpcade",u:"jumpcade.com",c:"Cloud & platforms"},
+    {n:"Roblox",u:"roblox.com",c:"Cloud & platforms"},
+    {n:"Poki",u:"poki.com",c:"Cloud & platforms"},
+    {n:"CrazyGames",u:"crazygames.com",c:"Cloud & platforms"},
+    {n:"Coolmath Games",u:"coolmathgames.com",c:"Cloud & platforms"},
+    {n:"GeForce NOW",u:"play.geforcenow.com",c:"Cloud & platforms"},
+    {n:"Xbox Cloud",u:"xbox.com/play",c:"Cloud & platforms"},
+    {n:"Now.gg",u:"now.gg",c:"Cloud & platforms"},
+    {n:"CloudMoon",u:"cloudmoon.com",c:"Cloud & platforms"},
+    {n:"EasyFun",u:"easyfun.gg",c:"Cloud & platforms"},
+    {n:"Scratch",u:"scratch.mit.edu",c:"Cloud & platforms"},
+    {n:"Armor Games",u:"armorgames.com",c:"Cloud & platforms"},
+    {n:"Kongregate",u:"kongregate.com",c:"Cloud & platforms"},
+    {n:"Newgrounds",u:"newgrounds.com",c:"Cloud & platforms"},
+    {n:"itch.io",u:"itch.io",c:"Cloud & platforms"},
+    {n:"Friv",u:"friv.com",c:"Cloud & platforms"},
+    {n:"Miniclip",u:"miniclip.com",c:"Cloud & platforms"},
+    {n:"Y8",u:"y8.com",c:"Cloud & platforms"},
+    {n:"Lagged",u:"lagged.com",c:"Cloud & platforms"},
+    {n:"Twitch",u:"twitch.tv",c:"Cloud & platforms"},
     {n:"Moto X3M",u:"crazygames.com/game/moto-x3m",c:"Racing"},
     {n:"Drive Mad",u:"poki.com/en/g/drive-mad",c:"Racing"},
     {n:"Drift Boss",u:"poki.com/en/g/drift-boss",c:"Racing"},
@@ -551,6 +682,9 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     {n:"Drift Hunters",u:"crazygames.com/game/drift-hunters",c:"Racing"},
     {n:"Crossy Road",u:"poki.com/en/g/crossy-road",c:"Racing"},
     {n:"Level Devil",u:"poki.com/en/g/level-devil",c:"Racing"},
+    {n:"Traffic Rider",u:"poki.com/en/g/traffic-rider",c:"Racing"},
+    {n:"PolyTrack",u:"poki.com/en/g/polytrack",c:"Racing"},
+    {n:"Moto X3M Winter",u:"crazygames.com/game/moto-x3m-winter",c:"Racing"},
     {n:"Agar.io",u:"agar.io",c:"Multiplayer and .io"},
     {n:"Slither.io",u:"slither.io",c:"Multiplayer and .io"},
     {n:"Krunker",u:"krunker.io",c:"Multiplayer and .io"},
@@ -563,18 +697,33 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     {n:"TETR.IO",u:"tetr.io",c:"Multiplayer and .io"},
     {n:"Skribbl.io",u:"skribbl.io",c:"Multiplayer and .io"},
     {n:"Basket Random",u:"crazygames.com/game/basket-random",c:"Multiplayer and .io"},
+    {n:"Diep.io",u:"diep.io",c:"Multiplayer and .io"},
+    {n:"ZombsRoyale.io",u:"zombsroyale.io",c:"Multiplayer and .io"},
+    {n:"EvoWorld.io",u:"evoworld.io",c:"Multiplayer and .io"},
+    {n:"StarBlast.io",u:"starblast.io",c:"Multiplayer and .io"},
+    {n:"Ev.io",u:"ev.io",c:"Multiplayer and .io"},
+    {n:"Gartic Phone",u:"garticphone.com",c:"Multiplayer and .io"},
+    {n:"Bonk.io",u:"bonk.io",c:"Multiplayer and .io"},
     {n:"Retro Bowl",u:"poki.com/en/g/retro-bowl",c:"Sports and football"},
     {n:"Retro Bowl College",u:"poki.com/en/g/retro-bowl-college",c:"Sports and football"},
     {n:"Basketball Stars",u:"poki.com/en/g/basketball-stars",c:"Sports and football"},
     {n:"Basketball Legends",u:"crazygames.com/game/basketball-legends-2020",c:"Sports and football"},
     {n:"Football Legends",u:"crazygames.com/game/football-legends",c:"Sports and football"},
     {n:"8 Ball Pool",u:"crazygames.com/game/8-ball-pool",c:"Sports and football"},
+    {n:"Soccer Random",u:"crazygames.com/game/soccer-random",c:"Sports and football"},
+    {n:"Penalty Shooters 2",u:"poki.com/en/g/penalty-shooters-2",c:"Sports and football"},
+    {n:"Soccer Skills World Cup",u:"poki.com/en/g/soccer-skills-world-cup",c:"Sports and football"},
+    {n:"2 Minute Football",u:"poki.com/en/g/2-minute-football",c:"Sports and football"},
     {n:"Little Alchemy 2",u:"littlealchemy2.com",c:"Adventure"},
     {n:"Monkey Mart",u:"poki.com/en/g/monkey-mart",c:"Adventure"},
     {n:"Bad Ice-Cream",u:"crazygames.com/game/bad-ice-cream",c:"Adventure"},
     {n:"Fireboy & Watergirl",u:"crazygames.com/game/fireboy-and-watergirl-forest-temple",c:"Adventure"},
     {n:"Getting Over It",u:"poki.com/en/g/getting-over-it",c:"Adventure"},
     {n:"Eaglercraft",u:"eaglercraft.com",c:"Adventure"},
+    {n:"Ragdoll Hit",u:"poki.com/en/g/ragdoll-hit",c:"Adventure"},
+    {n:"The Superhero League",u:"poki.com/en/g/the-superhero-league",c:"Adventure"},
+    {n:"Stickman Parkour 3",u:"poki.com/en/g/stickman-parkour-3",c:"Adventure"},
+    {n:"Paper Minecraft",u:"crazygames.com/game/paper-minecraft",c:"Adventure"},
     {n:"2048",u:"play2048.co",c:"Puzzle"},
     {n:"Watermelon Game",u:"poki.com/en/g/watermelon-game",c:"Puzzle"},
     {n:"Cookie Clicker",u:"orteil.dashnet.org/cookieclicker",c:"Puzzle"},
@@ -583,15 +732,15 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     {n:"Chess",u:"chess.com/play/computer",c:"Puzzle"},
     {n:"Wordle",u:"nytimes.com/games/wordle",c:"Puzzle"},
     {n:"Tetris",u:"tetris.com/play-tetris",c:"Puzzle"},
-    {n:"Roblox",u:"roblox.com",c:"Cloud & platforms"},
-    {n:"Poki",u:"poki.com",c:"Cloud & platforms"},
-    {n:"CrazyGames",u:"crazygames.com",c:"Cloud & platforms"},
-    {n:"Coolmath Games",u:"coolmathgames.com",c:"Cloud & platforms"},
-    {n:"GeForce NOW",u:"play.geforcenow.com",c:"Cloud & platforms"},
-    {n:"Xbox Cloud",u:"xbox.com/play",c:"Cloud & platforms"},
-    {n:"Now.gg",u:"now.gg",c:"Cloud & platforms"},
+    {n:"Uno Online",u:"crazygames.com/game/uno-online",c:"Puzzle"},
+    {n:"Tiny Fishing",u:"poki.com/en/g/tiny-fishing",c:"Puzzle"},
+    {n:"Brain Test",u:"crazygames.com/game/brain-test-tricky-puzzles",c:"Puzzle"},
+    {n:"We Become What We Behold",u:"poki.com/en/g/we-become-what-we-behold",c:"Puzzle"},
+    {n:"Minesweeper",u:"minesweeper.online",c:"Puzzle"},
+    {n:"Solitaire",u:"solitaire.io",c:"Puzzle"},
+    {n:"GeoGuessr",u:"geoguessr.com",c:"Puzzle"},
+    {n:"Lichess",u:"lichess.org",c:"Puzzle"},
     {n:"Happy Wheels",u:"totaljerkface.com/happy_wheels.tjf",c:"More games"},
-    {n:"Bonk.io",u:"bonk.io",c:"More games"},
     {n:"Venge.io",u:"venge.io",c:"More games"},
     {n:"Suroi",u:"suroi.io",c:"More games"},
     {n:"Pac-Man",u:"freepacman.org",c:"More games"},
@@ -603,6 +752,17 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   let activeCat = "All";
   const catFilters = document.getElementById("catFilters");
   const gamesGrid = document.getElementById("gamesGrid");
+
+  // Game ratings (like/dislike with localStorage)
+  let gameRatings = {};
+  try { gameRatings = JSON.parse(localStorage.getItem("wph-game-ratings") || "{}"); } catch {}
+  function saveRatings() { try { localStorage.setItem("wph-game-ratings", JSON.stringify(gameRatings)); } catch {} }
+  function toggleRating(url, rating) {
+    if (gameRatings[url] === rating) { delete gameRatings[url]; }
+    else { gameRatings[url] = rating; }
+    saveRatings();
+    renderGames();
+  }
 
   function renderCats() {
     catFilters.innerHTML = "";
@@ -620,24 +780,25 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     list.forEach(g => {
       const card = document.createElement("div");
       card.className = "game-card";
-      card.innerHTML = `<div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div><div class="gname">${g.n}</div><div class="gcat">${g.c}</div><div class="play-btn">Play</div><div class="game-votes"><button title="Like">&#128077;</button><button title="Dislike">&#128078;</button></div>`;
+      const r = gameRatings[g.u];
+      card.innerHTML = `
+        <div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div>
+        <div class="gname">${g.n}</div>
+        <div class="gcat">${g.c}</div>
+        <div class="play-btn">Play</div>
+        <div class="game-votes">
+          <button class="vote-btn like ${r==='like'?'active':''}" title="Like">&#128077;</button>
+          <button class="vote-btn dislike ${r==='dislike'?'active':''}" title="Dislike">&#128078;</button>
+        </div>`;
       card.querySelector(".play-btn").onclick = () => navigate("https://" + g.u);
-      card.querySelectorAll(".game-votes button").forEach(b => b.onclick = (e) => { e.stopPropagation(); b.style.color = "#fff"; });
+      card.querySelector(".vote-btn.like").onclick = (e) => { e.stopPropagation(); toggleRating(g.u, "like"); };
+      card.querySelector(".vote-btn.dislike").onclick = (e) => { e.stopPropagation(); toggleRating(g.u, "dislike"); };
       gamesGrid.appendChild(card);
     });
   }
   renderCats(); renderGames();
 
-  // ===== MUSIC =====
-  const STATIONS = [
-    {id:"groovesalad",title:"Lofi Study",artist:"24/7 radio - Groove Salad",art:"https://somafm.com/img3/groovesalad-400.jpg",src:"https://ice1.somafm.com/groovesalad-128-mp3"},
-    {id:"thetrip",title:"Synthwave",artist:"24/7 radio - The Trip",art:"https://somafm.com/img3/thetrip-400.jpg",src:"https://ice1.somafm.com/thetrip-128-mp3"},
-    {id:"lush",title:"Chillhop",artist:"24/7 radio - Lush",art:"https://somafm.com/img3/lush-400.jpg",src:"https://ice1.somafm.com/lush-128-mp3"},
-    {id:"beatblender",title:"Gaming Beats",artist:"24/7 radio - Beat Blender",art:"https://somafm.com/img3/beatblender-400.jpg",src:"https://ice1.somafm.com/beatblender-128-mp3"},
-    {id:"dronezone",title:"Deep Focus",artist:"24/7 radio - Drone Zone",art:"https://somafm.com/img3/dronezone-400.jpg",src:"https://ice1.somafm.com/dronezone-128-mp3"},
-    {id:"indiepop",title:"Indie Pop",artist:"24/7 radio - Indie Pop Rocks",art:"https://somafm.com/img3/indiepop-400.jpg",src:"https://ice1.somafm.com/indiepop-128-mp3"},
-  ];
-
+  // ===== MUSIC (search only, NO radio stations) =====
   const audio = new Audio(); audio.preload = "none"; audio.volume = 0.7;
   let currentTrack = null, queue = [];
   const playerBar = document.getElementById("playerBar");
@@ -645,14 +806,28 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   const playerTitle = document.getElementById("playerTitle");
   const playerArtist = document.getElementById("playerArtist");
   const playerToggle = document.getElementById("playerToggle");
+  const musicPill = document.getElementById("musicPill");
 
   function updatePlayer() {
-    if (!currentTrack) { playerBar.classList.remove("active"); return; }
+    if (!currentTrack) { playerBar.classList.remove("active"); musicPill.classList.remove("active"); return; }
     playerBar.classList.add("active");
     playerArt.src = currentTrack.art;
     playerTitle.textContent = currentTrack.title;
     playerArtist.textContent = currentTrack.artist;
     playerToggle.innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
+    // Update pill
+    document.getElementById("pillArt").src = currentTrack.art;
+    document.getElementById("pillTitle").textContent = currentTrack.title;
+    document.getElementById("pillToggle").innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
+    // Update playing state in results
+    document.querySelectorAll(".track-item").forEach(el => {
+      el.classList.toggle("playing", el.dataset.trackId === currentTrack.id);
+    });
+  }
+  function updateMusicPill() {
+    if (currentTrack && !document.getElementById("musicOverlay").classList.contains("active")) {
+      musicPill.classList.add("active");
+    }
   }
   audio.addEventListener("playing", updatePlayer);
   audio.addEventListener("pause", updatePlayer);
@@ -660,23 +835,41 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     const i = queue.findIndex(t => t.id === currentTrack?.id);
     if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]); else updatePlayer();
   });
+  audio.addEventListener("timeupdate", () => {
+    const seek = document.getElementById("seekBar");
+    if (seek && audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+  });
+
   function playTrack(track, q) {
     currentTrack = track; if (q) queue = q;
     audio.src = track.src; audio.play().catch(() => {}); updatePlayer();
   }
+
   playerToggle.onclick = () => { if (audio.paused) audio.play(); else audio.pause(); };
   document.getElementById("playerPrev").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i > 0) playTrack(queue[i - 1]); };
   document.getElementById("playerNext").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]); };
-  document.getElementById("playerExpand").onclick = () => showView("music");
+  document.getElementById("playerExpand").onclick = () => {
+    document.getElementById("musicOverlay").classList.add("active");
+    musicPill.classList.remove("active");
+  };
   document.getElementById("playerClose").onclick = () => { audio.pause(); audio.src = ""; currentTrack = null; updatePlayer(); };
+  document.getElementById("volSlider").oninput = (e) => { audio.volume = e.target.value / 100; };
 
-  const stationsList = document.getElementById("stationsList");
-  STATIONS.forEach(s => {
-    const div = document.createElement("div"); div.className = "station";
-    div.innerHTML = `<img src="${s.art}" alt="" loading="lazy"><div class="info"><div class="title">${s.title}</div><div class="artist">${s.artist}</div></div><span class="live-badge">LIVE</span>`;
-    div.onclick = () => playTrack(s, STATIONS);
-    stationsList.appendChild(div);
-  });
+  // Mini player toggle - close music overlay, show pill
+  document.getElementById("miniPlayerToggle").onclick = () => {
+    document.getElementById("musicOverlay").classList.remove("active");
+    if (currentTrack) updateMusicPill();
+  };
+
+  // Music pill click - reopen overlay
+  musicPill.onclick = () => {
+    document.getElementById("musicOverlay").classList.add("active");
+    musicPill.classList.remove("active");
+  };
+  document.getElementById("pillToggle").onclick = (e) => {
+    e.stopPropagation();
+    if (audio.paused) audio.play(); else audio.pause();
+  };
 
   // Music search
   document.getElementById("musicSearchBtn").onclick = async () => {
@@ -686,23 +879,24 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     results.innerHTML = '<div class="section-label">Searching...</div>';
     try {
       const [audius, itunes] = await Promise.all([
-        fetch("https://api.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=mathspot").then(r=>r.ok?r.json():{data:[]}).then(j=>(j.data||[]).filter(t=>t.is_streamable!==false).slice(0,10).map(t=>({id:"au-"+t.id,title:t.title,artist:t.user?.name||"Unknown",art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot",kind:"full"}))).catch(()=>[]),
-        fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=10").then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({id:"it-"+t.trackId,title:t.trackName,artist:t.artistName,art:(t.artworkUrl100||"").replace("100x100","300x300"),src:t.previewUrl,kind:"preview"}))).catch(()=>[])
+        fetch("https://api.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=mathspot").then(r=>r.ok?r.json():{data:[]}).then(j=>(j.data||[]).filter(t=>t.is_streamable!==false).slice(0,15).map(t=>({id:"au-"+t.id,title:t.title,artist:t.user?.name||"Unknown",art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot",kind:"full"}))).catch(()=>[]),
+        fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=15").then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({id:"it-"+t.trackId,title:t.trackName,artist:t.artistName,art:(t.artworkUrl100||"").replace("100x100","300x300"),src:t.previewUrl,kind:"preview"}))).catch(()=>[])
       ]);
       const tracks = [...audius,...itunes];
       if (!tracks.length) { results.innerHTML = '<div class="section-label">No results found</div>'; return; }
       results.innerHTML = '<div class="section-label">Results</div>';
       tracks.forEach(t => {
         const div = document.createElement("div"); div.className = "track-item";
-        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind==="full"?"FULL SONG":"PREVIEW"}</span><button class="track-play-btn">&#9654;</button>`;
-        div.querySelector(".track-play-btn").onclick = () => playTrack(t, tracks);
-        div.onclick = (e) => { if (!e.target.closest(".track-play-btn")) playTrack(t, tracks); };
+        div.dataset.trackId = t.id;
+        if (currentTrack && currentTrack.id === t.id) div.classList.add("playing");
+        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${escapeHtml(t.title)}</div><div class="artist">${escapeHtml(t.artist)}</div></div><span class="track-badge ${t.kind==='full'?'full':''}">${t.kind==="full"?"Full song":"30s preview"}</span><button class="track-play-btn">&#9654;</button>`;
+        div.querySelector(".track-play-btn").onclick = (e) => { e.stopPropagation(); playTrack(t, tracks); };
+        div.onclick = () => playTrack(t, tracks);
         results.appendChild(div);
       });
     } catch { results.innerHTML = '<div class="section-label">Search failed</div>'; }
   };
   document.getElementById("musicQuery").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("musicSearchBtn").click(); });
-  document.getElementById("miniPlayerToggle").onclick = () => { if (currentTrack) { /* already showing player bar */ } };
 
   // ===== CHAT =====
   const chatMessages = document.getElementById("chatMessages");
@@ -728,40 +922,84 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   const BLOCKERS = [
     {id:"fortiguard",name:"FortiGuard",icon:"\u{1F6E1}"},
     {id:"lightspeed",name:"Lightspeed",icon:"⚡"},
-    {id:"paloalto",name:"Palo Alto",icon:"\u{1F510}"},
-    {id:"blocksiweb",name:"Blocksi Web",icon:"\u{1F6AB}"},
-    {id:"blocksiai",name:"Blocksi AI",icon:"\u{1F916}"},
+    {id:"palo-alto",name:"Palo Alto",icon:"\u{1F510}"},
+    {id:"blocksi-web",name:"Blocksi Web",icon:"\u{1F6AB}"},
+    {id:"blocksi-ai",name:"Blocksi AI",icon:"\u{1F916}"},
     {id:"linewize",name:"Linewize",icon:"\u{1F465}"},
-    {id:"ciscounbrella",name:"Cisco Umbrella",icon:"☂"},
+    {id:"cisco-umbrella",name:"Cisco Umbrella",icon:"☂"},
     {id:"securly",name:"Securly",icon:"\u{1F512}"},
     {id:"goguardian",name:"GoGuardian",icon:"\u{1F441}"},
     {id:"lanschool",name:"LanSchool",icon:"\u{1F3EB}"},
     {id:"contentkeeper",name:"ContentKeeper",icon:"\u{1F4E6}"},
-    {id:"aristotlek12",name:"AristotleK12",icon:"\u{1F393}"},
-    {id:"sensocloud",name:"Senso Cloud",icon:"☁"},
+    {id:"aristotle-k12",name:"AristotleK12",icon:"\u{1F393}"},
+    {id:"senso-cloud",name:"Senso Cloud",icon:"☁"},
     {id:"deledao",name:"Deledao",icon:"\u{1F440}"},
     {id:"iboss",name:"iBoss",icon:"\u{1F4BB}"},
     {id:"sophos",name:"Sophos",icon:"\u{1F6E1}"},
     {id:"barracuda",name:"Barracuda",icon:"\u{1F41F}"},
     {id:"qustodio",name:"Qustodio",icon:"\u{1F46A}"},
-    {id:"dnsfilter",name:"DNS Filter",icon:"\u{1F50D}"},
+    {id:"dns-filter",name:"DNS Filter",icon:"\u{1F50D}"},
   ];
 
+  const SCHOOL_LINK_ORIGINS = [
+    "https://ap-biology-review.pages.dev",
+    "https://english-lit-guide.pages.dev",
+    "https://world-history-hub.pages.dev",
+    "https://physics-study-aid.pages.dev",
+    "https://geography-atlas.pages.dev",
+    "https://spanish-vocab-quiz-di7.pages.dev",
+    "https://cs-homework-help.pages.dev",
+    "https://econ-review-sheet.pages.dev",
+    "https://psych-flashcards.pages.dev",
+    "https://stats-problem-set.pages.dev",
+  ];
+
+  const ENDINGS = ["class-notes","study-planner","lesson-resources","assignment-portal","course-materials","homework-folder"];
+  const LINK_DAILY_LIMIT = 5;
+
+  function randomSchoolOrigin() { return SCHOOL_LINK_ORIGINS[Math.floor(Math.random() * SCHOOL_LINK_ORIGINS.length)]; }
+  function randomSchoolEnding() {
+    const phrase = ENDINGS[Math.floor(Math.random() * ENDINGS.length)];
+    const suffix = Math.random().toString(36).substring(2, 5);
+    return phrase + "-" + suffix;
+  }
+  function normalizeLinkEnding(s) {
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").substring(0, 30);
+  }
+
+  // Daily link usage tracking
+  function getDailyKey() { return "ms_links_" + new Date().toISOString().slice(0, 10); }
+  function readDailyUsage() {
+    try {
+      const data = JSON.parse(localStorage.getItem(getDailyKey()) || "0");
+      return typeof data === "number" ? data : 0;
+    } catch { return 0; }
+  }
+  function consumeDailyLink() {
+    const used = readDailyUsage() + 1;
+    try { localStorage.setItem(getDailyKey(), JSON.stringify(used)); } catch {}
+    return used;
+  }
+  function linksLeft() { return Math.max(0, LINK_DAILY_LIMIT - readDailyUsage()); }
+
   let selectedBlocker = null;
-  // Load blocker data from localStorage: { blockerID: [blocked link urls] }
   let blockerData = {};
   try { blockerData = JSON.parse(localStorage.getItem("ms_blocker_data") || "{}"); } catch {}
-
-  // Generated links: [{url, blocker, timestamp}]
   let genLinks = [];
   try { genLinks = JSON.parse(localStorage.getItem("ms_gen_links") || "[]"); } catch {}
 
   function saveBlockerData() { try { localStorage.setItem("ms_blocker_data", JSON.stringify(blockerData)); } catch {} }
   function saveGenLinks() { try { localStorage.setItem("ms_gen_links", JSON.stringify(genLinks)); } catch {} }
 
-  // Render blocker grid
   const blockerGrid = document.getElementById("blockerGrid");
-  document.getElementById("currentDomain").textContent = window.location.hostname + "/";
+  const linksLeftEl = document.getElementById("linksLeftCount");
+
+  function updateLinksLeft() {
+    const left = linksLeft();
+    linksLeftEl.textContent = left + " link" + (left !== 1 ? "s" : "") + " left today";
+    document.getElementById("generateLinkBtn").disabled = left <= 0;
+  }
+  updateLinksLeft();
 
   BLOCKERS.forEach(b => {
     const card = document.createElement("div");
@@ -778,24 +1016,28 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 
   // Generate link
   document.getElementById("generateLinkBtn").onclick = () => {
-    if (!selectedBlocker) return;
+    if (!selectedBlocker || linksLeft() <= 0) return;
     const customPath = document.getElementById("customPath").value.trim();
-    const origin = window.location.origin;
-    const encoded = __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com");
-    let link;
-    if (customPath) {
-      link = origin + "/" + customPath;
-    } else {
-      const rand = Math.random().toString(36).substring(2, 8);
-      link = origin + __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com") + "?d=" + rand;
-    }
-    // Create full proxy link
-    link = origin + __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com");
+    const origin = randomSchoolOrigin();
+    const ending = customPath ? normalizeLinkEnding(customPath) : randomSchoolEnding();
+    const link = origin + "/" + ending;
+
+    consumeDailyLink();
+    updateLinksLeft();
+
+    // Show result
+    const resultEl = document.getElementById("genResult");
+    document.getElementById("genResultUrl").textContent = link;
+    resultEl.classList.add("active");
 
     genLinks.unshift({ url: link, blocker: selectedBlocker, ts: Date.now(), status: {} });
     saveGenLinks();
     renderGenLinks();
-    showToast("Link generated!");
+  };
+
+  document.getElementById("copyResultBtn").onclick = () => {
+    const url = document.getElementById("genResultUrl").textContent;
+    navigator.clipboard.writeText(url).then(() => showToast("Copied to clipboard!"));
   };
 
   function showToast(msg) {
@@ -809,7 +1051,6 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     const section = document.getElementById("genLinksSection");
     const list = document.getElementById("genLinksList");
 
-    // Filter links: hide those marked as broken for the selected blocker
     let filtered = genLinks;
     if (selectedBlocker) {
       const blocked = blockerData[selectedBlocker] || [];
@@ -820,11 +1061,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     section.style.display = "";
     list.innerHTML = "";
 
-    // Show count
-    const countEl = document.getElementById("linksLeftCount");
-    countEl.textContent = filtered.length + " link" + (filtered.length !== 1 ? "s" : "") + " available";
-
-    filtered.forEach((l, idx) => {
+    filtered.forEach((l) => {
       const card = document.createElement("div");
       card.className = "gen-link-card";
       const blockerName = BLOCKERS.find(b => b.id === l.blocker)?.name || l.blocker;
@@ -832,9 +1069,9 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 
       card.innerHTML = `
         <div class="gen-link-top">
-          <div class="gen-link-url">${l.url}</div>
+          <div class="gen-link-url">${escapeHtml(l.url)}</div>
           <div class="gen-link-meta">
-            <span class="gen-link-blocker">${blockerName}</span>
+            <span class="gen-link-blocker">${escapeHtml(blockerName)}</span>
           </div>
         </div>
         <div class="gen-link-actions">
@@ -847,25 +1084,18 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
       card.querySelector(".copy-link-btn").onclick = () => {
         navigator.clipboard.writeText(l.url).then(() => showToast("Copied to clipboard!"));
       };
-
       card.querySelector(".gen-link-url").onclick = () => {
         navigator.clipboard.writeText(l.url).then(() => showToast("Copied to clipboard!"));
       };
-
       card.querySelector("[data-action='works']").onclick = () => {
         const blocker = selectedBlocker || l.blocker;
         l.status[blocker] = "works";
-        // Remove from blocked list if it was there
-        if (blockerData[blocker]) {
-          blockerData[blocker] = blockerData[blocker].filter(u => u !== l.url);
-        }
+        if (blockerData[blocker]) blockerData[blocker] = blockerData[blocker].filter(u => u !== l.url);
         saveGenLinks(); saveBlockerData(); renderGenLinks();
       };
-
       card.querySelector("[data-action='broken']").onclick = () => {
         const blocker = selectedBlocker || l.blocker;
         l.status[blocker] = "broken";
-        // Add to blocked list for this blocker
         if (!blockerData[blocker]) blockerData[blocker] = [];
         if (!blockerData[blocker].includes(l.url)) blockerData[blocker].push(l.url);
         saveGenLinks(); saveBlockerData(); renderGenLinks();
@@ -879,55 +1109,96 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     genLinks = [];
     saveGenLinks();
     renderGenLinks();
+    document.getElementById("genResult").classList.remove("active");
   };
 
   renderGenLinks();
 
   // ===== SETTINGS =====
-  const CLOAKS = {
-    none: { title: "MathSpot", icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>" },
-    gdocs: { title: "Google Docs", icon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" },
-    drive: { title: "Google Drive", icon: "https://ssl.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png" },
-    classroom: { title: "Google Classroom", icon: "https://ssl.gstatic.com/classroom/favicon.png" },
-    canvas: { title: "Dashboard", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" },
-    khan: { title: "Khan Academy", icon: "https://cdn.kastatic.org/images/favicon.ico" },
-    clever: { title: "Clever | Portal", icon: "https://assets.clever.com/resource/favicon-32x32.png" },
-    edpuzzle: { title: "Edpuzzle", icon: "https://edpuzzle.imgix.net/favicons/favicon-32.png" },
-    schoology: { title: "Schoology", icon: "https://app.schoology.com/sites/all/themes/flavor_draft/favicon.ico" },
-    iready: { title: "i-Ready", icon: "https://cdn.i-ready.com/favicon.ico" },
-    ixl: { title: "IXL Learning", icon: "https://www.ixl.com/favicon.ico" },
+  // 19 cloaking presets from OG mathspot
+  const CLOAKING_PRESETS = [
+    {id:"default",name:"MathSpot (Default)",title:"MathSpot",icon:"/favicon.png"},
+    {id:"google_classroom",name:"Google Classroom",title:"Classes",icon:"https://ssl.gstatic.com/classroom/favicon.png"},
+    {id:"clever",name:"Clever",title:"Clever | Portal",icon:"https://assets.clever.com/assets/p-clever-favicon.ico"},
+    {id:"canvas",name:"Canvas",title:"Dashboard",icon:"https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico"},
+    {id:"edpuzzle",name:"Edpuzzle",title:"Edpuzzle",icon:"https://edpuzzle.imgix.net/edpuzzle-logo-icon.png"},
+    {id:"schoology",name:"Schoology",title:"Home | Schoology",icon:"https://www.schoology.com/sites/default/files/favicon.ico"},
+    {id:"iready",name:"i-Ready",title:"i-Ready",icon:"https://login.i-ready.com/favicon.ico"},
+    {id:"ixl",name:"IXL Learning",title:"IXL | Dashboard",icon:"https://www.ixl.com/favicon.ico"},
+    {id:"khan",name:"Khan Academy",title:"Dashboard | Khan Academy",icon:"https://www.khanacademy.org/favicon.ico"},
+    {id:"kahoot",name:"Kahoot!",title:"Enter Game PIN - Kahoot!",icon:"https://kahoot.it/favicon.ico"},
+    {id:"blooket",name:"Blooket",title:"Blooket",icon:"https://www.blooket.com/favicon.ico"},
+    {id:"seesaw",name:"Seesaw",title:"Seesaw",icon:"https://web.seesaw.me/favicon.ico"},
+    {id:"nearpod",name:"Nearpod",title:"Nearpod",icon:"https://nearpod.com/favicon.ico"},
+    {id:"newsela",name:"Newsela",title:"Newsela | Instructional Content Platform",icon:"https://newsela.com/favicon.ico"},
+    {id:"epic",name:"Epic!",title:"Epic | Kids' Books & Reading",icon:"https://www.getepic.com/favicon.ico"},
+    {id:"brainpop",name:"BrainPOP",title:"BrainPOP",icon:"https://www.brainpop.com/favicon.ico"},
+    {id:"mobymax",name:"MobyMax",title:"MobyMax",icon:"https://www.mobymax.com/favicon.ico"},
+    {id:"freckle",name:"Freckle",title:"Freckle Student Dashboard",icon:"https://student.freckle.com/favicon.ico"},
+    {id:"dreambox",name:"DreamBox",title:"DreamBox Learning",icon:"https://play.dreambox.com/favicon.ico"},
+  ];
+
+  const cloakGrid = document.getElementById("cloakGrid");
+  let activeCloak = "default";
+  try { activeCloak = localStorage.getItem("ms_cloak") || "default"; } catch {}
+
+  function applyCloak(preset) {
+    document.title = preset.title;
+    let link = document.querySelector("link[rel='icon']");
+    if (link) link.href = preset.icon;
+    activeCloak = preset.id;
+    try { localStorage.setItem("ms_cloak", preset.id); } catch {}
+    renderCloakGrid();
+  }
+
+  function renderCloakGrid() {
+    cloakGrid.innerHTML = "";
+    CLOAKING_PRESETS.forEach(p => {
+      const btn = document.createElement("div");
+      btn.className = "cloak-preset" + (activeCloak === p.id ? " active" : "");
+      btn.innerHTML = `<img src="${p.icon}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="cloak-name">${escapeHtml(p.name)}</span>`;
+      btn.onclick = () => applyCloak(p);
+      cloakGrid.appendChild(btn);
+    });
+  }
+  renderCloakGrid();
+
+  // Restore saved cloak
+  const savedPreset = CLOAKING_PRESETS.find(p => p.id === activeCloak);
+  if (savedPreset) applyCloak(savedPreset);
+
+  // Custom cloak
+  document.getElementById("customCloakBtn").onclick = () => {
+    document.getElementById("customCloakFields").classList.toggle("active");
+  };
+  document.getElementById("applyCustomCloak").onclick = () => {
+    const title = document.getElementById("customCloakTitle").value.trim();
+    const icon = document.getElementById("customCloakIcon").value.trim();
+    if (title) document.title = title;
+    if (icon) {
+      let link = document.querySelector("link[rel='icon']");
+      if (link) link.href = icon;
+    }
+    activeCloak = "custom";
+    try { localStorage.setItem("ms_cloak", "custom"); localStorage.setItem("ms_cloak_custom", JSON.stringify({title:title||document.title,icon:icon||""})); } catch {}
+    renderCloakGrid();
   };
 
-  document.querySelectorAll("#cloakOptions .cloak-btn").forEach(btn => {
-    btn.onclick = () => {
-      const key = btn.dataset.cloak;
-      const cloak = CLOAKS[key];
-      document.title = cloak.title;
-      let link = document.querySelector("link[rel='icon']");
-      if (link) link.href = cloak.icon;
-      document.querySelectorAll("#cloakOptions .cloak-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      try { localStorage.setItem("ms_cloak", key); } catch {}
-    };
-  });
-
-  // Restore cloak
-  try {
-    const saved = localStorage.getItem("ms_cloak");
-    if (saved && CLOAKS[saved]) {
-      document.title = CLOAKS[saved].title;
-      let link = document.querySelector("link[rel='icon']");
-      if (link) link.href = CLOAKS[saved].icon;
-      document.querySelectorAll("#cloakOptions .cloak-btn").forEach(b => b.classList.toggle("active", b.dataset.cloak === saved));
-    }
-  } catch {}
+  // Restore custom cloak
+  if (activeCloak === "custom") {
+    try {
+      const custom = JSON.parse(localStorage.getItem("ms_cloak_custom") || "{}");
+      if (custom.title) document.title = custom.title;
+      if (custom.icon) { let link = document.querySelector("link[rel='icon']"); if (link) link.href = custom.icon; }
+    } catch {}
+  }
 
   // Panic key toggle
   const panicToggleBtn = document.getElementById("panicToggle");
   function updatePanicToggle() { panicToggleBtn.classList.toggle("on", panicEnabled); }
   updatePanicToggle();
   panicToggleBtn.onclick = () => { panicEnabled = !panicEnabled; try { localStorage.setItem("ms_panic", panicEnabled ? "1" : "0"); } catch {} updatePanicToggle(); };
-  document.getElementById("panicBtn").onclick = () => { window.location.href = "https://docs.google.com"; };
+  document.getElementById("panicBtn").onclick = () => { window.location.href = "https://classroom.google.com"; };
 
   // Low performance mode
   let lowPerf = false;
