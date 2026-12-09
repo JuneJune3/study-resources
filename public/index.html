@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
@@ -15,76 +15,115 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
 .app{display:flex;height:100vh;overflow:hidden}
 
 /* Sidebar */
-.sidebar{width:220px;shrink:0;display:flex;flex-direction:column;gap:2px;padding:8px;border-right:1px solid #1a1a1e;background:#050507;overflow-y:auto}
-.nav-btn{display:flex;align-items:center;gap:12px;height:42px;border-radius:12px;padding:0 12px;width:100%;font-size:14px;cursor:pointer;border:none;background:transparent;color:#888;transition:all .15s}
-.nav-btn:hover,.nav-btn.active{background:#1a1a1e;color:#e5e5e5}
-.nav-btn svg{width:18px;height:18px;flex-shrink:0}
+.sidebar{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;padding:10px;background:#0d0d14;border-right:1px solid rgba(255,255,255,.06);overflow-y:auto;transition:width .2s}
+.sidebar.collapsed{width:56px}
+.sidebar.collapsed .nav-label{display:none}
+.sidebar.collapsed .nav-btn{justify-content:center;padding:0 8px}
+.nav-btn{display:flex;align-items:center;gap:12px;height:40px;border-radius:10px;padding:0 14px;width:100%;font-size:13.5px;cursor:pointer;border:none;background:transparent;color:#777;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:#ccc}
+.nav-btn.active{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn svg{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-btn.active svg{opacity:1}
 .sidebar-spacer{flex:1}
+.sidebar-divider{height:1px;background:rgba(255,255,255,.06);margin:6px 0}
 
 /* Main content */
 .main{flex:1;overflow-y:auto;position:relative;min-width:0}
 
 /* Home view */
 .home{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:2rem;text-align:center}
-.home h1{font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:-0.03em;background:linear-gradient(to right,#fff,#fff,hsl(258,88%,68%));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
-.home .sub{color:#888;font-size:.85rem;letter-spacing:.1em;margin-bottom:2.5rem}
-.search-bar{width:100%;max-width:850px;display:flex;align-items:center;gap:12px;border-radius:9999px;border:1px solid #1a1a1e;background:#0b0b10;padding:0 24px;height:64px;box-shadow:0 0 24px rgba(255,255,255,.08);transition:all .3s}
-.search-bar:focus-within{box-shadow:0 0 32px rgba(145,102,245,.2);border-color:rgba(145,102,245,.4)}
-.search-bar svg{color:#888;width:18px;height:18px;flex-shrink:0}
-.search-bar input{flex:1;background:transparent;border:none;font-size:1rem;color:#e5e5e5;outline:none}
-.search-bar input::placeholder{color:#555}
-.search-bar kbd{font-size:11px;color:#666;border:1px solid #333;border-radius:4px;padding:2px 6px}
+.home h1{font-size:clamp(3.5rem,8vw,5.5rem);font-weight:900;letter-spacing:-0.04em;background:linear-gradient(135deg,#fff 40%,hsl(258,88%,72%));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem}
+.home .sub{color:#666;font-size:.8rem;letter-spacing:.15em;margin-bottom:2.5rem}
+.search-bar{width:100%;max-width:600px;display:flex;align-items:center;gap:12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);padding:0 20px;height:52px;transition:all .3s}
+.search-bar:focus-within{border-color:rgba(145,102,245,.35);box-shadow:0 0 20px rgba(145,102,245,.08)}
+.search-bar svg{color:#555;width:16px;height:16px;flex-shrink:0}
+.search-bar input{flex:1;background:transparent;border:none;font-size:.9rem;color:#e5e5e5;outline:none}
+.search-bar input::placeholder{color:#444}
+.search-bar kbd{font-size:11px;color:#555;border:1px solid #333;border-radius:4px;padding:2px 6px;background:rgba(255,255,255,.03)}
 .quick-btns{display:flex;gap:2.5rem;margin-top:3rem}
-.quick-btn{display:flex;flex-direction:column;align-items:center;gap:12px;color:#888;cursor:pointer;border:none;background:transparent;transition:all .2s}
-.quick-btn:hover{color:#e5e5e5}
-.quick-btn .icon-circle{width:72px;height:72px;border-radius:50%;border:1px solid #1a1a1e;background:#0b0b10;display:grid;place-items:center;transition:all .3s}
-.quick-btn:hover .icon-circle{border-color:rgba(145,102,245,.5);box-shadow:0 0 20px rgba(145,102,245,.15);transform:scale(1.05)}
-.quick-btn span:last-child{font-size:.85rem}
+.quick-btn{display:flex;flex-direction:column;align-items:center;gap:10px;color:#666;cursor:pointer;border:none;background:transparent;transition:all .2s}
+.quick-btn:hover{color:#ccc}
+.quick-btn .icon-circle{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);display:grid;place-items:center;transition:all .3s}
+.quick-btn:hover .icon-circle{border-color:rgba(145,102,245,.4);box-shadow:0 0 24px rgba(145,102,245,.12);transform:scale(1.08)}
+.quick-btn .qlabel{font-size:.8rem;letter-spacing:.04em}
 
 /* Games view */
-.games-view{max-width:1100px;margin:0 auto;padding:3rem 1.5rem}
-.view-pill{font-family:monospace;display:inline-flex;align-items:center;gap:8px;background:#1a1a1e;border:1px solid #222;border-radius:9999px;color:#888;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:4px 12px;margin-bottom:1.25rem}
-.view-title{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:.5rem}
-.view-sub{color:#888;font-size:.875rem;margin-bottom:2rem}
-.cat-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:2rem}
-.cat-btn{border-radius:9999px;padding:6px 14px;font-size:12px;cursor:pointer;border:1px solid #222;background:#1a1a1e;color:#888;transition:all .15s}
-.cat-btn:hover{color:#e5e5e5}
-.cat-btn.active{background:hsl(258,88%,68%);color:#fff;border-color:hsl(258,88%,68%)}
+.games-view{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem}
+.view-pill{font-family:monospace;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:9999px;color:#666;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:4px 14px;margin-bottom:1rem}
+.view-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:.4rem}
+.view-sub{color:#666;font-size:.82rem;margin-bottom:2rem}
+.cat-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:1.5rem}
+.cat-btn{border-radius:9999px;padding:5px 13px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#777;transition:all .15s}
+.cat-btn:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
+.cat-btn.active{background:hsl(258,88%,66%);color:#fff;border-color:hsl(258,88%,66%)}
 .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.game-card{background:#1a1a1e;border:1px solid #222;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;transition:all .2s;cursor:pointer}
-.game-card:hover{border-color:#444;transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
-.game-card .favicon{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.game-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;transition:all .2s;cursor:pointer}
+.game-card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.game-card .favicon{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .game-card .favicon img{width:32px;height:32px;object-fit:contain}
-.game-card .name{font-size:12px;font-weight:500;text-align:center;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
-.game-card .cat{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em}
-.play-btn{background:hsl(258,88%,68%);color:#fff;border:none;border-radius:8px;padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.game-card .gname{font-size:12px;font-weight:500;text-align:center;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.game-card .gcat{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.08em}
+.play-btn{background:hsl(258,88%,66%);color:#fff;border:none;border-radius:8px;padding:5px 14px;font-size:11px;font-weight:600;cursor:pointer;transition:opacity .15s}
 .play-btn:hover{opacity:.85}
 
 /* Music view */
-.music-view{max-width:700px;margin:0 auto;padding:3rem 1.5rem}
-.music-search{display:flex;gap:8px;margin-bottom:2rem}
-.music-search input{flex:1;padding:10px 16px;border-radius:12px;border:1px solid #222;background:#111;color:#e5e5e5;font-size:.9rem;outline:none}
-.music-search input:focus{border-color:#444}
-.music-search button{padding:10px 20px;border-radius:12px;border:none;background:hsl(258,88%,68%);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
-.station,.track-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer;transition:background .15s}
-.station:hover,.track-item:hover{background:#1a1a1e}
-.station img,.track-item img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#222}
+.music-view{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem}
+.music-search{display:flex;gap:8px;margin-bottom:1.5rem}
+.music-search input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
+.music-search input:focus{border-color:rgba(255,255,255,.15)}
+.music-search button{padding:10px 20px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
+.station,.track-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
+.station:hover,.track-item:hover{background:rgba(255,255,255,.04)}
+.station img,.track-item img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#222}
 .station .info,.track-item .info{flex:1;min-width:0}
-.station .info .title,.track-item .info .title{font-size:.9rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.station .info .artist,.track-item .info .artist{font-size:.75rem;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station .info .title,.track-item .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.station .info .artist,.track-item .info .artist{font-size:.72rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-badge{font-size:10px;color:hsl(258,88%,68%);font-weight:600;letter-spacing:.08em}
-.track-badge{font-size:10px;color:#888;letter-spacing:.05em}
-.section-label{font-size:13px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.16em;margin:1.5rem 0 .75rem}
+.track-badge{font-size:10px;color:#666;letter-spacing:.05em}
+.section-label{font-size:12px;font-weight:500;color:#555;text-transform:uppercase;letter-spacing:.18em;margin:1.5rem 0 .75rem}
+
+/* Chat view */
+.chat-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem;display:flex;flex-direction:column;height:calc(100vh - 80px)}
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:1rem 0}
+.chat-msg{padding:8px 14px;border-radius:12px;max-width:80%;font-size:.85rem;line-height:1.5;word-break:break-word}
+.chat-msg.self{align-self:flex-end;background:hsl(258,88%,66%);color:#fff}
+.chat-msg.other{align-self:flex-start;background:rgba(255,255,255,.06);color:#ccc}
+.chat-msg .msg-name{font-size:.7rem;font-weight:600;margin-bottom:2px;opacity:.7}
+.chat-input-wrap{display:flex;gap:8px;padding-top:12px}
+.chat-input-wrap input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
+.chat-input-wrap button{padding:10px 18px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
+
+/* Link Generator view */
+.linkgen-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
+.linkgen-input{display:flex;gap:8px;margin-bottom:1.5rem}
+.linkgen-input input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
+.linkgen-input button{padding:10px 18px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.linkgen-result{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;display:none}
+.linkgen-result.active{display:block}
+.linkgen-result .label{font-size:.72rem;color:#555;text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.linkgen-result .link{font-size:.82rem;color:hsl(258,88%,72%);word-break:break-all;cursor:pointer}
+.linkgen-result .link:hover{text-decoration:underline}
+.copied-toast{font-size:.75rem;color:#4ade80;margin-top:8px;display:none}
+
+/* Settings view */
+.settings-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
+.setting-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:16px;margin-bottom:12px}
+.setting-card h3{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.setting-card p{font-size:.75rem;color:#666;margin-bottom:12px}
+.cloak-options{display:flex;flex-wrap:wrap;gap:8px}
+.cloak-btn{padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#888;transition:all .15s}
+.cloak-btn:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
+.cloak-btn.active{background:hsl(258,88%,66%);color:#fff;border-color:hsl(258,88%,66%)}
 
 /* Music player bar */
-.player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#111;border-top:1px solid #222;display:none;align-items:center;gap:12px;padding:8px 16px;height:64px}
+.player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,13,20,.95);border-top:1px solid rgba(255,255,255,.06);display:none;align-items:center;gap:12px;padding:8px 16px;height:60px;backdrop-filter:blur(12px)}
 .player-bar.active{display:flex}
-.player-bar img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#222}
+.player-bar img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#222}
 .player-bar .info{flex:1;min-width:0}
-.player-bar .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-bar .info .artist{font-size:.7rem;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-bar button{width:36px;height:36px;border-radius:50%;border:none;background:#222;color:#e5e5e5;font-size:16px;cursor:pointer;display:grid;place-items:center}
-.player-bar button:hover{background:#333}
+.player-bar .info .title{font-size:.8rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar .info .artist{font-size:.68rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar button{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.06);color:#ccc;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.player-bar button:hover{background:rgba(255,255,255,.12)}
 
 /* Browse view (proxy iframe) */
 .browse-view{position:fixed;inset:0;z-index:40;display:none}
@@ -93,20 +132,26 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
 #back-btn{position:fixed;top:12px;left:12px;z-index:50;width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 #back-btn:hover{background:rgba(0,0,0,.9)}
 
+/* Panic button */
+.panic-wrap{position:fixed;bottom:12px;right:16px;z-index:25;display:flex;align-items:center;gap:12px}
+.panic-btn{font-size:11px;color:#444;cursor:pointer;border:none;background:transparent;letter-spacing:.05em;transition:color .15s}
+.panic-btn:hover{color:#888}
+
 /* Loading overlay */
-#loading{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000;color:#e5e5e5;gap:1rem}
+#loading{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0a0a0f;color:#e5e5e5;gap:1rem}
 #loading.active{display:flex}
-.spinner{width:32px;height:32px;border:3px solid #333;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.spinner{width:28px;height:28px;border:2px solid #333;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#loading p{font-size:.85rem;color:#888}
+#loading p{font-size:.82rem;color:#666}
 
 /* Responsive */
 @media(max-width:768px){
-  .sidebar{width:60px}
-  .nav-btn span:last-child{display:none}
-  .nav-btn{justify-content:center;padding:0}
+  .sidebar{width:56px}
+  .nav-label{display:none}
+  .nav-btn{justify-content:center;padding:0 8px}
   .games-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
   .quick-btns{gap:1.5rem}
+  .quick-btn .icon-circle{width:56px;height:56px}
 }
 </style>
 </head>
@@ -120,46 +165,87 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
 <button id="back-btn" title="Back">&#8592;</button>
 
 <div class="app">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <button class="nav-btn active" data-view="home">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span>Home</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" data-view="chat">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nav-label">Chat</span>
     </button>
     <button class="nav-btn" data-view="games">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
-      <span>Games</span>
+      <span class="nav-label">Games</span>
     </button>
     <button class="nav-btn" data-view="music">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-      <span>Music</span>
+      <span class="nav-label">Music</span>
     </button>
+    <button class="nav-btn" data-view="linkgen">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span class="nav-label">Link Generator</span>
+    </button>
+
     <div class="sidebar-spacer"></div>
+    <div class="sidebar-divider"></div>
+
+    <button class="nav-btn" data-view="settings">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="nav-label">Settings</span>
+    </button>
+    <button class="nav-btn" id="collapseBtn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+      <span class="nav-label">Collapse</span>
+    </button>
   </aside>
 
   <main class="main" id="main-content">
     <!-- HOME -->
     <div class="home" id="view-home">
       <h1>mathspot</h1>
-      <p class="sub">Games &middot; Music &middot; Browse &middot; All in one place</p>
+      <p class="sub">Games &middot; Music &middot; Chat &middot; All in one place</p>
       <form class="search-bar" id="searchForm">
         <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="urlInput" placeholder="Search or enter any URL..." autocomplete="off">
+        <input type="text" id="urlInput" placeholder="Search or enter URL..." autocomplete="off">
         <kbd>/</kbd>
       </form>
-      <p id="searchError" style="color:#f87171;font-size:.85rem;margin-top:.75rem"></p>
+      <p id="searchError" style="color:#f87171;font-size:.82rem;margin-top:.75rem"></p>
       <div class="quick-btns">
         <button class="quick-btn" data-view="games">
           <span class="icon-circle">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><line x1="7" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="15.01" y2="12"/></svg>
           </span>
-          <span>Games</span>
+          <span class="qlabel">Games</span>
         </button>
         <button class="quick-btn" data-view="music">
           <span class="icon-circle">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </span>
-          <span>Music</span>
+          <span class="qlabel">Music</span>
         </button>
+        <button class="quick-btn" data-view="chat">
+          <span class="icon-circle">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="qlabel">Chat</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-view" id="view-chat" style="display:none">
+      <div style="text-align:center">
+        <span class="view-pill">Chat</span>
+        <h1 class="view-title">Chat Room</h1>
+        <p class="view-sub">Talk with others on this page</p>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg other"><div class="msg-name">System</div>Welcome to chat! Messages are local to this session.</div>
+      </div>
+      <div class="chat-input-wrap">
+        <input type="text" id="chatInput" placeholder="Type a message..." maxlength="500">
+        <button id="chatSendBtn">Send</button>
       </div>
     </div>
 
@@ -189,6 +275,52 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
       <div id="stationsList"></div>
       <div id="searchResults"></div>
     </div>
+
+    <!-- LINK GENERATOR -->
+    <div class="linkgen-view" id="view-linkgen" style="display:none">
+      <div style="text-align:center">
+        <span class="view-pill">Tools</span>
+        <h1 class="view-title">Link Generator</h1>
+        <p class="view-sub">Generate proxy links to share</p>
+      </div>
+      <div class="linkgen-input">
+        <input type="text" id="linkgenUrl" placeholder="Enter a URL (e.g. google.com)">
+        <button id="linkgenBtn">Generate</button>
+      </div>
+      <div class="linkgen-result" id="linkgenResult">
+        <div class="label">Generated Link</div>
+        <div class="link" id="linkgenOutput"></div>
+        <div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="settings-view" id="view-settings" style="display:none">
+      <div style="text-align:center">
+        <span class="view-pill">Settings</span>
+        <h1 class="view-title">Settings</h1>
+        <p class="view-sub">Customize your experience</p>
+      </div>
+      <div class="setting-card">
+        <h3>Tab Cloaking</h3>
+        <p>Disguise this tab to look like a school-friendly site</p>
+        <div class="cloak-options" id="cloakOptions">
+          <button class="cloak-btn active" data-cloak="none">None</button>
+          <button class="cloak-btn" data-cloak="gdocs">Google Docs</button>
+          <button class="cloak-btn" data-cloak="drive">Google Drive</button>
+          <button class="cloak-btn" data-cloak="classroom">Classroom</button>
+          <button class="cloak-btn" data-cloak="canvas">Canvas</button>
+          <button class="cloak-btn" data-cloak="khan">Khan Academy</button>
+        </div>
+      </div>
+      <div class="setting-card">
+        <h3>Panic Key</h3>
+        <p>Press ESC to quickly redirect to a safe page</p>
+        <div class="cloak-options">
+          <button class="cloak-btn" id="panicToggle">Enable Panic Key</button>
+        </div>
+      </div>
+    </div>
   </main>
 </div>
 
@@ -203,6 +335,11 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
   <button id="playerToggle" title="Play/Pause">&#9654;</button>
   <button id="playerNext" title="Next">&#9654;</button>
   <button id="playerClose" title="Stop">&times;</button>
+</div>
+
+<!-- Panic / footer -->
+<div class="panic-wrap">
+  <button class="panic-btn" id="panicBtn">ESC &middot; Panic</button>
 </div>
 
 <!-- Browse overlay -->
@@ -250,10 +387,7 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
     iframe.src = proxied;
     iframe.sandbox = "allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-downloads";
     iframe.allow = "fullscreen; gamepad; autoplay";
-    iframe.onload = () => {
-      loadingEl.classList.remove("active");
-      backBtn.style.display = "flex";
-    };
+    iframe.onload = () => { loadingEl.classList.remove("active"); backBtn.style.display = "flex"; };
     iframe.onerror = () => { statusEl.innerHTML = '<span style="color:#f87171">Failed to load.</span>'; };
     browseView.appendChild(iframe);
     browseView.classList.add("active");
@@ -285,26 +419,30 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
   if (urlParam) navigate(urlParam);
 
   // ===== VIEW SWITCHING =====
-  const views = ["home", "games", "music"];
+  const views = ["home", "chat", "games", "music", "linkgen", "settings"];
   const navBtns = document.querySelectorAll("[data-view]");
   function showView(name) {
     views.forEach(v => {
       const el = document.getElementById("view-" + v);
       if (el) el.style.display = v === name ? "" : "none";
     });
-    navBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    document.querySelectorAll(".sidebar .nav-btn[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
     document.getElementById("main-content").scrollTop = 0;
   }
   navBtns.forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 
-  // Keyboard shortcut
+  // Collapse sidebar
+  document.getElementById("collapseBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("collapsed");
+  });
+
+  // Keyboard shortcuts
   window.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
-      e.preventDefault();
-      showView("home");
-      document.getElementById("urlInput").focus();
+      e.preventDefault(); showView("home"); document.getElementById("urlInput").focus();
     }
-    if (e.key === "Escape" && browseView.classList.contains("active")) closeBrowse();
+    if (e.key === "Escape" && browseView.classList.contains("active")) { closeBrowse(); return; }
+    if (e.key === "Escape" && panicEnabled) { window.location.href = "https://docs.google.com"; }
   });
 
   // ===== GAMES =====
@@ -387,25 +525,18 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
       catFilters.appendChild(btn);
     });
   }
-
   function renderGames() {
     const list = activeCat === "All" ? GAMES : GAMES.filter(g => g.c === activeCat);
     gamesGrid.innerHTML = "";
     list.forEach(g => {
       const card = document.createElement("div");
       card.className = "game-card";
-      card.innerHTML = `
-        <div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div>
-        <div class="name">${g.n}</div>
-        <div class="cat">${g.c}</div>
-        <button class="play-btn">Play</button>
-      `;
+      card.innerHTML = `<div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div><div class="gname">${g.n}</div><div class="gcat">${g.c}</div><button class="play-btn">Play</button>`;
       card.querySelector(".play-btn").onclick = () => navigate("https://" + g.u);
       gamesGrid.appendChild(card);
     });
   }
-  renderCats();
-  renderGames();
+  renderCats(); renderGames();
 
   // ===== MUSIC =====
   const STATIONS = [
@@ -417,11 +548,8 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
     {id:"indiepop",title:"Indie Pop",artist:"24/7 radio - Indie Pop Rocks",art:"https://somafm.com/img3/indiepop-400.jpg",src:"https://ice1.somafm.com/indiepop-128-mp3"},
   ];
 
-  const audio = new Audio();
-  audio.preload = "none";
-  audio.volume = 0.7;
-  let currentTrack = null;
-  let queue = [];
+  const audio = new Audio(); audio.preload = "none"; audio.volume = 0.7;
+  let currentTrack = null, queue = [];
   const playerBar = document.getElementById("playerBar");
   const playerArt = document.getElementById("playerArt");
   const playerTitle = document.getElementById("playerTitle");
@@ -436,41 +564,24 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
     playerArtist.textContent = currentTrack.artist;
     playerToggle.innerHTML = audio.paused ? "&#9654;" : "&#10074;&#10074;";
   }
-
   audio.addEventListener("playing", updatePlayer);
   audio.addEventListener("pause", updatePlayer);
   audio.addEventListener("ended", () => {
     const i = queue.findIndex(t => t.id === currentTrack?.id);
-    if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]);
-    else updatePlayer();
+    if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]); else updatePlayer();
   });
-
   function playTrack(track, q) {
-    currentTrack = track;
-    if (q) queue = q;
-    audio.src = track.src;
-    audio.play().catch(() => {});
-    updatePlayer();
+    currentTrack = track; if (q) queue = q;
+    audio.src = track.src; audio.play().catch(() => {}); updatePlayer();
   }
-
   playerToggle.onclick = () => { if (audio.paused) audio.play(); else audio.pause(); };
-  document.getElementById("playerPrev").onclick = () => {
-    const i = queue.findIndex(t => t.id === currentTrack?.id);
-    if (i > 0) playTrack(queue[i - 1]);
-  };
-  document.getElementById("playerNext").onclick = () => {
-    const i = queue.findIndex(t => t.id === currentTrack?.id);
-    if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]);
-  };
-  document.getElementById("playerClose").onclick = () => {
-    audio.pause(); audio.src = ""; currentTrack = null; updatePlayer();
-  };
+  document.getElementById("playerPrev").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i > 0) playTrack(queue[i - 1]); };
+  document.getElementById("playerNext").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]); };
+  document.getElementById("playerClose").onclick = () => { audio.pause(); audio.src = ""; currentTrack = null; updatePlayer(); };
 
-  // Render stations
   const stationsList = document.getElementById("stationsList");
   STATIONS.forEach(s => {
-    const div = document.createElement("div");
-    div.className = "station";
+    const div = document.createElement("div"); div.className = "station";
     div.innerHTML = `<img src="${s.art}" alt="" loading="lazy"><div class="info"><div class="title">${s.title}</div><div class="artist">${s.artist}</div></div><span class="live-badge">LIVE</span>`;
     div.onclick = () => playTrack(s, STATIONS);
     stationsList.appendChild(div);
@@ -484,34 +595,104 @@ html,body{height:100%;overflow:hidden;background:#000;color:#e5e5e5;font-family:
     results.innerHTML = '<div class="section-label">Searching...</div>';
     try {
       const [audius, itunes] = await Promise.all([
-        fetch("https://api.audius.co/v1/tracks/search?query=" + encodeURIComponent(q) + "&app_name=mathspot")
-          .then(r => r.ok ? r.json() : {data:[]}).then(j => (j.data||[]).filter(t=>t.is_streamable!==false).slice(0,10).map(t=>({
-            id:"au-"+t.id, title:t.title, artist:t.user?.name||"Unknown",
-            art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",
-            src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot", kind:"full"
-          }))).catch(()=>[]),
-        fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=10")
-          .then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({
-            id:"it-"+t.trackId, title:t.trackName, artist:t.artistName,
-            art:(t.artworkUrl100||"").replace("100x100","300x300"),
-            src:t.previewUrl, kind:"preview"
-          }))).catch(()=>[])
+        fetch("https://api.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=mathspot").then(r=>r.ok?r.json():{data:[]}).then(j=>(j.data||[]).filter(t=>t.is_streamable!==false).slice(0,10).map(t=>({id:"au-"+t.id,title:t.title,artist:t.user?.name||"Unknown",art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot",kind:"full"}))).catch(()=>[]),
+        fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=10").then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({id:"it-"+t.trackId,title:t.trackName,artist:t.artistName,art:(t.artworkUrl100||"").replace("100x100","300x300"),src:t.previewUrl,kind:"preview"}))).catch(()=>[])
       ]);
-      const tracks = [...itunes, ...audius];
+      const tracks = [...itunes,...audius];
       if (!tracks.length) { results.innerHTML = '<div class="section-label">No results found</div>'; return; }
       results.innerHTML = '<div class="section-label">Results</div>';
       tracks.forEach(t => {
-        const div = document.createElement("div");
-        div.className = "track-item";
-        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind === "full" ? "FULL" : "PREVIEW"}</span>`;
+        const div = document.createElement("div"); div.className = "track-item";
+        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind==="full"?"FULL":"PREVIEW"}</span>`;
         div.onclick = () => playTrack(t, tracks);
         results.appendChild(div);
       });
     } catch { results.innerHTML = '<div class="section-label">Search failed</div>'; }
   };
-  document.getElementById("musicQuery").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") document.getElementById("musicSearchBtn").click();
+  document.getElementById("musicQuery").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("musicSearchBtn").click(); });
+
+  // ===== CHAT =====
+  const chatMessages = document.getElementById("chatMessages");
+  const chatInput = document.getElementById("chatInput");
+  const username = "User" + Math.floor(Math.random() * 9999);
+
+  document.getElementById("chatSendBtn").onclick = sendChat;
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+  function sendChat() {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+    const div = document.createElement("div");
+    div.className = "chat-msg self";
+    div.innerHTML = `<div class="msg-name">${username}</div>${escapeHtml(msg)}`;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    chatInput.value = "";
+  }
+  function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  // ===== LINK GENERATOR =====
+  document.getElementById("linkgenBtn").onclick = () => {
+    let url = document.getElementById("linkgenUrl").value.trim();
+    if (!url) return;
+    url = toUrl(url);
+    const encoded = __uv$config.prefix + __uv$config.encodeUrl(url);
+    const full = window.location.origin + encoded;
+    const result = document.getElementById("linkgenResult");
+    const output = document.getElementById("linkgenOutput");
+    output.textContent = full;
+    result.classList.add("active");
+    output.onclick = () => {
+      navigator.clipboard.writeText(full).then(() => {
+        const toast = document.getElementById("copiedToast");
+        toast.style.display = "block";
+        setTimeout(() => toast.style.display = "none", 2000);
+      });
+    };
+  };
+
+  // ===== SETTINGS =====
+  const CLOAKS = {
+    none: { title: "MathSpot", icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>" },
+    gdocs: { title: "Google Docs", icon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" },
+    drive: { title: "Google Drive", icon: "https://ssl.gstatic.com/images/branding/product/2x/drive_2020q4_48dp.png" },
+    classroom: { title: "Google Classroom", icon: "https://ssl.gstatic.com/classroom/favicon.png" },
+    canvas: { title: "Dashboard", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" },
+    khan: { title: "Khan Academy", icon: "https://cdn.kastatic.org/images/favicon.ico" },
+  };
+
+  document.querySelectorAll("#cloakOptions .cloak-btn").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.cloak;
+      const cloak = CLOAKS[key];
+      document.title = cloak.title;
+      let link = document.querySelector("link[rel='icon']");
+      if (link) link.href = cloak.icon;
+      document.querySelectorAll("#cloakOptions .cloak-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      try { localStorage.setItem("ms_cloak", key); } catch {}
+    };
   });
+
+  // Restore cloak
+  try {
+    const saved = localStorage.getItem("ms_cloak");
+    if (saved && CLOAKS[saved]) {
+      document.title = CLOAKS[saved].title;
+      let link = document.querySelector("link[rel='icon']");
+      if (link) link.href = CLOAKS[saved].icon;
+      document.querySelectorAll("#cloakOptions .cloak-btn").forEach(b => b.classList.toggle("active", b.dataset.cloak === saved));
+    }
+  } catch {}
+
+  // Panic key
+  let panicEnabled = false;
+  try { panicEnabled = localStorage.getItem("ms_panic") === "1"; } catch {}
+  const panicToggleBtn = document.getElementById("panicToggle");
+  function updatePanicBtn() { panicToggleBtn.textContent = panicEnabled ? "Disable Panic Key" : "Enable Panic Key"; panicToggleBtn.classList.toggle("active", panicEnabled); }
+  updatePanicBtn();
+  panicToggleBtn.onclick = () => { panicEnabled = !panicEnabled; try { localStorage.setItem("ms_panic", panicEnabled ? "1" : "0"); } catch {} updatePanicBtn(); };
+  document.getElementById("panicBtn").onclick = () => { window.location.href = "https://docs.google.com"; };
 })();
 </script>
 </body>
