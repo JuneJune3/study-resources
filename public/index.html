@@ -91,7 +91,7 @@
 
   statusEl.textContent = "Setting up secure connection...";
   try {
-    const { BareMuxConnection } = await import("/baremux/index.js");
+    const { BareMuxConnection } = await import("/baremux/index.mjs");
     const conn = new BareMuxConnection("/baremux/worker.js");
     await conn.setTransport("/epoxy/index.mjs", [{ wisp: WISP_URL }]);
   } catch (e) {
