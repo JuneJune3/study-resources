@@ -56,30 +56,41 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .cat-btn{border-radius:9999px;padding:5px 13px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#777;transition:all .15s}
 .cat-btn:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
 .cat-btn.active{background:hsl(258,88%,66%);color:#fff;border-color:hsl(258,88%,66%)}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.game-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;transition:all .2s;cursor:pointer}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.game-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 10px;transition:all .2s;cursor:pointer}
 .game-card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.4)}
 .game-card .favicon{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .game-card .favicon img{width:32px;height:32px;object-fit:contain}
 .game-card .gname{font-size:12px;font-weight:500;text-align:center;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
 .game-card .gcat{font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.08em}
-.play-btn{background:hsl(258,88%,66%);color:#fff;border:none;border-radius:8px;padding:5px 14px;font-size:11px;font-weight:600;cursor:pointer;transition:opacity .15s}
-.play-btn:hover{opacity:.85}
+.play-btn{background:transparent;color:#fff;border:none;font-size:12px;font-weight:500;cursor:pointer;transition:opacity .15s;padding:4px 0}
+.play-btn:hover{opacity:.7}
+.game-votes{display:flex;gap:12px;margin-top:2px}
+.game-votes button{background:transparent;border:none;color:#555;cursor:pointer;font-size:14px;transition:color .15s;padding:2px}
+.game-votes button:hover{color:#ccc}
 
 /* Music view */
 .music-view{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem}
+.music-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.music-header h1{font-size:1.5rem;font-weight:700}
+.mini-player-toggle{font-size:.8rem;color:#666;cursor:pointer;border:none;background:transparent;display:flex;align-items:center;gap:6px;transition:color .15s}
+.mini-player-toggle:hover{color:#ccc}
+.mini-player-toggle svg{width:14px;height:14px}
 .music-search{display:flex;gap:8px;margin-bottom:1.5rem}
 .music-search input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
 .music-search input:focus{border-color:rgba(255,255,255,.15)}
 .music-search button{padding:10px 20px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
 .station,.track-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
 .station:hover,.track-item:hover{background:rgba(255,255,255,.04)}
+.station.playing,.track-item.playing{background:rgba(145,102,245,.08)}
 .station img,.track-item img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#222}
 .station .info,.track-item .info{flex:1;min-width:0}
 .station .info .title,.track-item .info .title{font-size:.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .station .info .artist,.track-item .info .artist{font-size:.72rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-badge{font-size:10px;color:hsl(258,88%,68%);font-weight:600;letter-spacing:.08em}
 .track-badge{font-size:10px;color:#666;letter-spacing:.05em}
+.track-play-btn{width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#ccc;font-size:12px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.track-play-btn:hover{background:rgba(255,255,255,.15)}
 .section-label{font-size:12px;font-weight:500;color:#555;text-transform:uppercase;letter-spacing:.18em;margin:1.5rem 0 .75rem}
 
 /* Chat view */
@@ -94,16 +105,47 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .chat-input-wrap button{padding:10px 18px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer}
 
 /* Link Generator view */
-.linkgen-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
-.linkgen-input{display:flex;gap:8px;margin-bottom:1.5rem}
-.linkgen-input input{flex:1;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.85rem;outline:none}
-.linkgen-input button{padding:10px 18px;border-radius:10px;border:none;background:hsl(258,88%,66%);color:#fff;font-weight:600;font-size:.82rem;cursor:pointer;white-space:nowrap}
-.linkgen-result{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;display:none}
-.linkgen-result.active{display:block}
-.linkgen-result .label{font-size:.72rem;color:#555;text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
-.linkgen-result .link{font-size:.82rem;color:hsl(258,88%,72%);word-break:break-all;cursor:pointer}
-.linkgen-result .link:hover{text-decoration:underline}
-.copied-toast{font-size:.75rem;color:#4ade80;margin-top:8px;display:none}
+.linkgen-view{max-width:800px;margin:0 auto;padding:2.5rem 1.5rem}
+.linkgen-title{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-0.02em;text-align:center;margin-bottom:.5rem}
+.linkgen-sub{color:#888;font-size:.85rem;text-align:center;margin-bottom:2rem}
+.blocker-section{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:1.25rem;margin-bottom:1.5rem}
+.blocker-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.blocker-label{font-size:11px;font-weight:600;color:#777;text-transform:uppercase;letter-spacing:.18em}
+.blocker-count{font-size:12px;color:hsl(258,88%,72%)}
+.blocker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.blocker-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);cursor:pointer;transition:all .15s;text-align:center}
+.blocker-card:hover{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
+.blocker-card.selected{border-color:rgba(145,102,245,.5);background:rgba(145,102,245,.08);box-shadow:0 0 16px rgba(145,102,245,.1)}
+.blocker-card .blocker-icon{font-size:20px;opacity:.6;height:24px;display:flex;align-items:center}
+.blocker-card.selected .blocker-icon{opacity:1}
+.blocker-card .blocker-name{font-size:11px;color:#999;font-weight:500;line-height:1.2}
+.blocker-card.selected .blocker-name{color:#fff}
+.linkgen-options{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1rem}
+.linkgen-opt-label{font-size:11px;font-weight:600;color:#777;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
+.linkgen-opt-row{display:flex;gap:8px;align-items:center}
+.linkgen-domain{font-size:.8rem;color:#555;white-space:nowrap;flex-shrink:0}
+.linkgen-opt-row input[type="text"]{flex:1;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#e5e5e5;font-size:.82rem;outline:none}
+.linkgen-opt-row input[type="text"]::placeholder{color:#444}
+.generate-btn{width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,hsl(258,88%,56%),hsl(280,80%,55%));color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:.5rem}
+.generate-btn:hover{opacity:.9}
+.generate-btn svg{width:18px;height:18px}
+
+/* Generated links list */
+.gen-links-section{margin-top:2rem}
+.gen-links-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.gen-link-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 16px;margin-bottom:8px;transition:all .15s}
+.gen-link-card:hover{border-color:rgba(255,255,255,.12)}
+.gen-link-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.gen-link-url{font-size:.8rem;color:hsl(258,88%,72%);word-break:break-all;cursor:pointer;flex:1}
+.gen-link-url:hover{text-decoration:underline}
+.gen-link-meta{display:flex;gap:8px;align-items:center}
+.gen-link-blocker{font-size:10px;color:#666;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:2px 8px}
+.gen-link-actions{display:flex;gap:6px;margin-top:6px}
+.gen-link-actions button{font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#888;cursor:pointer;transition:all .15s}
+.gen-link-actions button:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
+.gen-link-actions button.works{border-color:rgba(74,222,128,.3);color:#4ade80}
+.gen-link-actions button.broken{border-color:rgba(248,113,113,.3);color:#f87171}
+.copied-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);color:#4ade80;padding:8px 20px;border-radius:10px;font-size:.8rem;z-index:100;display:none}
 
 /* Settings view */
 .settings-view{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
@@ -114,6 +156,12 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .cloak-btn{padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#888;transition:all .15s}
 .cloak-btn:hover{color:#ccc;border-color:rgba(255,255,255,.15)}
 .cloak-btn.active{background:hsl(258,88%,66%);color:#fff;border-color:hsl(258,88%,66%)}
+.setting-toggle{display:flex;justify-content:space-between;align-items:center}
+.setting-toggle label{font-size:.85rem;color:#ccc}
+.toggle-switch{width:40px;height:22px;border-radius:11px;border:none;background:#333;cursor:pointer;position:relative;transition:background .2s}
+.toggle-switch.on{background:hsl(258,88%,66%)}
+.toggle-switch::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle-switch.on::after{transform:translateX(18px)}
 
 /* Music player bar */
 .player-bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(13,13,20,.95);border-top:1px solid rgba(255,255,255,.06);display:none;align-items:center;gap:12px;padding:8px 16px;height:60px;backdrop-filter:blur(12px)}
@@ -124,6 +172,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 .player-bar .info .artist{font-size:.68rem;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-bar button{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.06);color:#ccc;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
 .player-bar button:hover{background:rgba(255,255,255,.12)}
+.player-bar .play-toggle{background:rgba(255,255,255,.12);width:38px;height:38px}
 
 /* Browse view (proxy iframe) */
 .browse-view{position:fixed;inset:0;z-index:40;display:none}
@@ -150,6 +199,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   .nav-label{display:none}
   .nav-btn{justify-content:center;padding:0 8px}
   .games-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .blocker-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
   .quick-btns{gap:1.5rem}
   .quick-btn .icon-circle{width:56px;height:56px}
 }
@@ -262,10 +312,12 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 
     <!-- MUSIC -->
     <div class="music-view" id="view-music" style="display:none">
-      <div style="text-align:center">
-        <span class="view-pill">Music</span>
-        <h1 class="view-title">Music</h1>
-        <p class="view-sub">Radio stations and song search</p>
+      <div class="music-header">
+        <h1>Music</h1>
+        <button class="mini-player-toggle" id="miniPlayerToggle">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Mini player
+        </button>
       </div>
       <div class="music-search">
         <input type="text" id="musicQuery" placeholder="Search any song or artist...">
@@ -278,19 +330,36 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
 
     <!-- LINK GENERATOR -->
     <div class="linkgen-view" id="view-linkgen" style="display:none">
-      <div style="text-align:center">
-        <span class="view-pill">Tools</span>
-        <h1 class="view-title">Link Generator</h1>
-        <p class="view-sub">Generate proxy links to share</p>
+      <h1 class="linkgen-title">School Link Generator</h1>
+      <p class="linkgen-sub">Pick your school filter to generate a fresh, disguised bypass link.</p>
+
+      <div class="blocker-section">
+        <div class="blocker-header">
+          <span class="blocker-label">Target School Blocker</span>
+          <span class="blocker-count" id="linksLeftCount"></span>
+        </div>
+        <div class="blocker-grid" id="blockerGrid"></div>
       </div>
-      <div class="linkgen-input">
-        <input type="text" id="linkgenUrl" placeholder="Enter a URL (e.g. google.com)">
-        <button id="linkgenBtn">Generate</button>
+
+      <div class="linkgen-options">
+        <div class="linkgen-opt-label">Custom Path Ending (optional)</div>
+        <div class="linkgen-opt-row">
+          <span class="linkgen-domain" id="currentDomain"></span>
+          <input type="text" id="customPath" placeholder="leave blank for random disguise">
+        </div>
       </div>
-      <div class="linkgen-result" id="linkgenResult">
-        <div class="label">Generated Link</div>
-        <div class="link" id="linkgenOutput"></div>
-        <div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
+
+      <button class="generate-btn" id="generateLinkBtn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Generate School Bypass Link
+      </button>
+
+      <div class="gen-links-section" id="genLinksSection" style="display:none">
+        <div class="gen-links-header">
+          <div class="section-label" style="margin:0">Generated Links</div>
+          <button style="font-size:11px;color:#666;background:transparent;border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:6px;cursor:pointer" id="clearLinksBtn">Clear All</button>
+        </div>
+        <div id="genLinksList"></div>
       </div>
     </div>
 
@@ -302,22 +371,36 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
         <p class="view-sub">Customize your experience</p>
       </div>
       <div class="setting-card">
-        <h3>Tab Cloaking</h3>
+        <h3>Low Performance Mode</h3>
+        <p>Turns off animations, blur and shadows for school or older devices</p>
+        <div class="setting-toggle">
+          <label>Enable low performance mode</label>
+          <button class="toggle-switch" id="lowPerfToggle"></button>
+        </div>
+      </div>
+      <div class="setting-card">
+        <h3>Web Tab Cloaking</h3>
         <p>Disguise this tab to look like a school-friendly site</p>
         <div class="cloak-options" id="cloakOptions">
-          <button class="cloak-btn active" data-cloak="none">None</button>
+          <button class="cloak-btn active" data-cloak="none">MathSpot (Default)</button>
           <button class="cloak-btn" data-cloak="gdocs">Google Docs</button>
+          <button class="cloak-btn" data-cloak="classroom">Google Classroom</button>
           <button class="cloak-btn" data-cloak="drive">Google Drive</button>
-          <button class="cloak-btn" data-cloak="classroom">Classroom</button>
           <button class="cloak-btn" data-cloak="canvas">Canvas</button>
           <button class="cloak-btn" data-cloak="khan">Khan Academy</button>
+          <button class="cloak-btn" data-cloak="clever">Clever</button>
+          <button class="cloak-btn" data-cloak="edpuzzle">Edpuzzle</button>
+          <button class="cloak-btn" data-cloak="schoology">Schoology</button>
+          <button class="cloak-btn" data-cloak="iready">i-Ready</button>
+          <button class="cloak-btn" data-cloak="ixl">IXL Learning</button>
         </div>
       </div>
       <div class="setting-card">
         <h3>Panic Key</h3>
         <p>Press ESC to quickly redirect to a safe page</p>
-        <div class="cloak-options">
-          <button class="cloak-btn" id="panicToggle">Enable Panic Key</button>
+        <div class="setting-toggle">
+          <label>Enable panic key (ESC)</label>
+          <button class="toggle-switch" id="panicToggle"></button>
         </div>
       </div>
     </div>
@@ -332,10 +415,14 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     <div class="artist" id="playerArtist"></div>
   </div>
   <button id="playerPrev" title="Previous">&#9664;</button>
-  <button id="playerToggle" title="Play/Pause">&#9654;</button>
+  <button id="playerToggle" class="play-toggle" title="Play/Pause">&#9654;</button>
   <button id="playerNext" title="Next">&#9654;</button>
+  <button id="playerExpand" title="Expand">&#8599;</button>
   <button id="playerClose" title="Stop">&times;</button>
 </div>
+
+<!-- Copied toast -->
+<div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
 
 <!-- Panic / footer -->
 <div class="panic-wrap">
@@ -413,7 +500,6 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     navigate(toUrl(val));
   });
 
-  // Auto-navigate if ?url= param
   const params = new URLSearchParams(window.location.search);
   const urlParam = params.get("url");
   if (urlParam) navigate(urlParam);
@@ -431,12 +517,14 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   }
   navBtns.forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 
-  // Collapse sidebar
   document.getElementById("collapseBtn").addEventListener("click", () => {
     document.getElementById("sidebar").classList.toggle("collapsed");
   });
 
   // Keyboard shortcuts
+  let panicEnabled = false;
+  try { panicEnabled = localStorage.getItem("ms_panic") === "1"; } catch {}
+
   window.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
       e.preventDefault(); showView("home"); document.getElementById("urlInput").focus();
@@ -456,30 +544,31 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     {n:"Temple Run 2",u:"poki.com/en/g/temple-run-2",c:"Racing"},
     {n:"Stickman Hook",u:"poki.com/en/g/stickman-hook",c:"Racing"},
     {n:"Tunnel Rush",u:"poki.com/en/g/tunnel-rush",c:"Racing"},
+    {n:"Monster Tracks",u:"poki.com/en/g/monster-tracks",c:"Racing"},
     {n:"Slope",u:"crazygames.com/game/slope",c:"Racing"},
     {n:"Geometry Dash",u:"crazygames.com/game/geometry-dash",c:"Racing"},
     {n:"Run 3",u:"crazygames.com/game/run-3",c:"Racing"},
     {n:"Drift Hunters",u:"crazygames.com/game/drift-hunters",c:"Racing"},
     {n:"Crossy Road",u:"poki.com/en/g/crossy-road",c:"Racing"},
     {n:"Level Devil",u:"poki.com/en/g/level-devil",c:"Racing"},
-    {n:"Agar.io",u:"agar.io",c:"Multiplayer"},
-    {n:"Slither.io",u:"slither.io",c:"Multiplayer"},
-    {n:"Krunker",u:"krunker.io",c:"Multiplayer"},
-    {n:"Shell Shockers",u:"crazygames.com/game/shellshockersio",c:"Multiplayer"},
-    {n:"Smash Karts",u:"crazygames.com/game/smash-karts",c:"Multiplayer"},
-    {n:"Bloxd.io",u:"bloxd.io",c:"Multiplayer"},
-    {n:"1v1.LOL",u:"1v1.lol",c:"Multiplayer"},
-    {n:"Paper.io 2",u:"crazygames.com/game/paper-io-2",c:"Multiplayer"},
-    {n:"Hole.io",u:"crazygames.com/game/hole-io",c:"Multiplayer"},
-    {n:"TETR.IO",u:"tetr.io",c:"Multiplayer"},
-    {n:"Skribbl.io",u:"skribbl.io",c:"Multiplayer"},
-    {n:"Basket Random",u:"crazygames.com/game/basket-random",c:"Multiplayer"},
-    {n:"Retro Bowl",u:"poki.com/en/g/retro-bowl",c:"Sports"},
-    {n:"Retro Bowl College",u:"poki.com/en/g/retro-bowl-college",c:"Sports"},
-    {n:"Basketball Stars",u:"poki.com/en/g/basketball-stars",c:"Sports"},
-    {n:"Basketball Legends",u:"crazygames.com/game/basketball-legends-2020",c:"Sports"},
-    {n:"Football Legends",u:"crazygames.com/game/football-legends",c:"Sports"},
-    {n:"8 Ball Pool",u:"crazygames.com/game/8-ball-pool",c:"Sports"},
+    {n:"Agar.io",u:"agar.io",c:"Multiplayer and .io"},
+    {n:"Slither.io",u:"slither.io",c:"Multiplayer and .io"},
+    {n:"Krunker",u:"krunker.io",c:"Multiplayer and .io"},
+    {n:"Shell Shockers",u:"crazygames.com/game/shellshockersio",c:"Multiplayer and .io"},
+    {n:"Smash Karts",u:"crazygames.com/game/smash-karts",c:"Multiplayer and .io"},
+    {n:"Bloxd.io",u:"bloxd.io",c:"Multiplayer and .io"},
+    {n:"1v1.LOL",u:"1v1.lol",c:"Multiplayer and .io"},
+    {n:"Paper.io 2",u:"crazygames.com/game/paper-io-2",c:"Multiplayer and .io"},
+    {n:"Hole.io",u:"crazygames.com/game/hole-io",c:"Multiplayer and .io"},
+    {n:"TETR.IO",u:"tetr.io",c:"Multiplayer and .io"},
+    {n:"Skribbl.io",u:"skribbl.io",c:"Multiplayer and .io"},
+    {n:"Basket Random",u:"crazygames.com/game/basket-random",c:"Multiplayer and .io"},
+    {n:"Retro Bowl",u:"poki.com/en/g/retro-bowl",c:"Sports and football"},
+    {n:"Retro Bowl College",u:"poki.com/en/g/retro-bowl-college",c:"Sports and football"},
+    {n:"Basketball Stars",u:"poki.com/en/g/basketball-stars",c:"Sports and football"},
+    {n:"Basketball Legends",u:"crazygames.com/game/basketball-legends-2020",c:"Sports and football"},
+    {n:"Football Legends",u:"crazygames.com/game/football-legends",c:"Sports and football"},
+    {n:"8 Ball Pool",u:"crazygames.com/game/8-ball-pool",c:"Sports and football"},
     {n:"Little Alchemy 2",u:"littlealchemy2.com",c:"Adventure"},
     {n:"Monkey Mart",u:"poki.com/en/g/monkey-mart",c:"Adventure"},
     {n:"Bad Ice-Cream",u:"crazygames.com/game/bad-ice-cream",c:"Adventure"},
@@ -501,13 +590,13 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     {n:"GeForce NOW",u:"play.geforcenow.com",c:"Cloud & platforms"},
     {n:"Xbox Cloud",u:"xbox.com/play",c:"Cloud & platforms"},
     {n:"Now.gg",u:"now.gg",c:"Cloud & platforms"},
-    {n:"Happy Wheels",u:"totaljerkface.com/happy_wheels.tjf",c:"More"},
-    {n:"Bonk.io",u:"bonk.io",c:"More"},
-    {n:"Venge.io",u:"venge.io",c:"More"},
-    {n:"Suroi",u:"suroi.io",c:"More"},
-    {n:"Pac-Man",u:"freepacman.org",c:"More"},
-    {n:"Bloons TD 5",u:"poki.com/en/g/bloons-tower-defense-5",c:"More"},
-    {n:"Minecraft Classic",u:"classic.minecraft.net",c:"More"},
+    {n:"Happy Wheels",u:"totaljerkface.com/happy_wheels.tjf",c:"More games"},
+    {n:"Bonk.io",u:"bonk.io",c:"More games"},
+    {n:"Venge.io",u:"venge.io",c:"More games"},
+    {n:"Suroi",u:"suroi.io",c:"More games"},
+    {n:"Pac-Man",u:"freepacman.org",c:"More games"},
+    {n:"Bloons TD 5",u:"poki.com/en/g/bloons-tower-defense-5",c:"More games"},
+    {n:"Minecraft Classic",u:"classic.minecraft.net",c:"More games"},
   ];
 
   const CATS = ["All", ...new Set(GAMES.map(g => g.c))];
@@ -531,8 +620,9 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     list.forEach(g => {
       const card = document.createElement("div");
       card.className = "game-card";
-      card.innerHTML = `<div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div><div class="gname">${g.n}</div><div class="gcat">${g.c}</div><button class="play-btn">Play</button>`;
+      card.innerHTML = `<div class="favicon"><img src="https://www.google.com/s2/favicons?sz=64&domain=${g.u.split("/")[0]}" alt="" loading="lazy"></div><div class="gname">${g.n}</div><div class="gcat">${g.c}</div><div class="play-btn">Play</div><div class="game-votes"><button title="Like">&#128077;</button><button title="Dislike">&#128078;</button></div>`;
       card.querySelector(".play-btn").onclick = () => navigate("https://" + g.u);
+      card.querySelectorAll(".game-votes button").forEach(b => b.onclick = (e) => { e.stopPropagation(); b.style.color = "#fff"; });
       gamesGrid.appendChild(card);
     });
   }
@@ -577,6 +667,7 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   playerToggle.onclick = () => { if (audio.paused) audio.play(); else audio.pause(); };
   document.getElementById("playerPrev").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i > 0) playTrack(queue[i - 1]); };
   document.getElementById("playerNext").onclick = () => { const i = queue.findIndex(t => t.id === currentTrack?.id); if (i >= 0 && i < queue.length - 1) playTrack(queue[i + 1]); };
+  document.getElementById("playerExpand").onclick = () => showView("music");
   document.getElementById("playerClose").onclick = () => { audio.pause(); audio.src = ""; currentTrack = null; updatePlayer(); };
 
   const stationsList = document.getElementById("stationsList");
@@ -598,18 +689,20 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
         fetch("https://api.audius.co/v1/tracks/search?query="+encodeURIComponent(q)+"&app_name=mathspot").then(r=>r.ok?r.json():{data:[]}).then(j=>(j.data||[]).filter(t=>t.is_streamable!==false).slice(0,10).map(t=>({id:"au-"+t.id,title:t.title,artist:t.user?.name||"Unknown",art:t.artwork?.["480x480"]||t.artwork?.["150x150"]||"",src:"https://api.audius.co/v1/tracks/"+t.id+"/stream?app_name=mathspot",kind:"full"}))).catch(()=>[]),
         fetch("https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=music&entity=song&limit=10").then(r=>r.ok?r.json():{results:[]}).then(j=>(j.results||[]).filter(t=>t.previewUrl).map(t=>({id:"it-"+t.trackId,title:t.trackName,artist:t.artistName,art:(t.artworkUrl100||"").replace("100x100","300x300"),src:t.previewUrl,kind:"preview"}))).catch(()=>[])
       ]);
-      const tracks = [...itunes,...audius];
+      const tracks = [...audius,...itunes];
       if (!tracks.length) { results.innerHTML = '<div class="section-label">No results found</div>'; return; }
       results.innerHTML = '<div class="section-label">Results</div>';
       tracks.forEach(t => {
         const div = document.createElement("div"); div.className = "track-item";
-        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind==="full"?"FULL":"PREVIEW"}</span>`;
-        div.onclick = () => playTrack(t, tracks);
+        div.innerHTML = `<img src="${t.art}" alt="" loading="lazy"><div class="info"><div class="title">${t.title}</div><div class="artist">${t.artist}</div></div><span class="track-badge">${t.kind==="full"?"FULL SONG":"PREVIEW"}</span><button class="track-play-btn">&#9654;</button>`;
+        div.querySelector(".track-play-btn").onclick = () => playTrack(t, tracks);
+        div.onclick = (e) => { if (!e.target.closest(".track-play-btn")) playTrack(t, tracks); };
         results.appendChild(div);
       });
     } catch { results.innerHTML = '<div class="section-label">Search failed</div>'; }
   };
   document.getElementById("musicQuery").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("musicSearchBtn").click(); });
+  document.getElementById("miniPlayerToggle").onclick = () => { if (currentTrack) { /* already showing player bar */ } };
 
   // ===== CHAT =====
   const chatMessages = document.getElementById("chatMessages");
@@ -632,24 +725,163 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
   function escapeHtml(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 
   // ===== LINK GENERATOR =====
-  document.getElementById("linkgenBtn").onclick = () => {
-    let url = document.getElementById("linkgenUrl").value.trim();
-    if (!url) return;
-    url = toUrl(url);
-    const encoded = __uv$config.prefix + __uv$config.encodeUrl(url);
-    const full = window.location.origin + encoded;
-    const result = document.getElementById("linkgenResult");
-    const output = document.getElementById("linkgenOutput");
-    output.textContent = full;
-    result.classList.add("active");
-    output.onclick = () => {
-      navigator.clipboard.writeText(full).then(() => {
-        const toast = document.getElementById("copiedToast");
-        toast.style.display = "block";
-        setTimeout(() => toast.style.display = "none", 2000);
-      });
+  const BLOCKERS = [
+    {id:"fortiguard",name:"FortiGuard",icon:"\u{1F6E1}"},
+    {id:"lightspeed",name:"Lightspeed",icon:"⚡"},
+    {id:"paloalto",name:"Palo Alto",icon:"\u{1F510}"},
+    {id:"blocksiweb",name:"Blocksi Web",icon:"\u{1F6AB}"},
+    {id:"blocksiai",name:"Blocksi AI",icon:"\u{1F916}"},
+    {id:"linewize",name:"Linewize",icon:"\u{1F465}"},
+    {id:"ciscounbrella",name:"Cisco Umbrella",icon:"☂"},
+    {id:"securly",name:"Securly",icon:"\u{1F512}"},
+    {id:"goguardian",name:"GoGuardian",icon:"\u{1F441}"},
+    {id:"lanschool",name:"LanSchool",icon:"\u{1F3EB}"},
+    {id:"contentkeeper",name:"ContentKeeper",icon:"\u{1F4E6}"},
+    {id:"aristotlek12",name:"AristotleK12",icon:"\u{1F393}"},
+    {id:"sensocloud",name:"Senso Cloud",icon:"☁"},
+    {id:"deledao",name:"Deledao",icon:"\u{1F440}"},
+    {id:"iboss",name:"iBoss",icon:"\u{1F4BB}"},
+    {id:"sophos",name:"Sophos",icon:"\u{1F6E1}"},
+    {id:"barracuda",name:"Barracuda",icon:"\u{1F41F}"},
+    {id:"qustodio",name:"Qustodio",icon:"\u{1F46A}"},
+    {id:"dnsfilter",name:"DNS Filter",icon:"\u{1F50D}"},
+  ];
+
+  let selectedBlocker = null;
+  // Load blocker data from localStorage: { blockerID: [blocked link urls] }
+  let blockerData = {};
+  try { blockerData = JSON.parse(localStorage.getItem("ms_blocker_data") || "{}"); } catch {}
+
+  // Generated links: [{url, blocker, timestamp}]
+  let genLinks = [];
+  try { genLinks = JSON.parse(localStorage.getItem("ms_gen_links") || "[]"); } catch {}
+
+  function saveBlockerData() { try { localStorage.setItem("ms_blocker_data", JSON.stringify(blockerData)); } catch {} }
+  function saveGenLinks() { try { localStorage.setItem("ms_gen_links", JSON.stringify(genLinks)); } catch {} }
+
+  // Render blocker grid
+  const blockerGrid = document.getElementById("blockerGrid");
+  document.getElementById("currentDomain").textContent = window.location.hostname + "/";
+
+  BLOCKERS.forEach(b => {
+    const card = document.createElement("div");
+    card.className = "blocker-card";
+    card.dataset.blocker = b.id;
+    card.innerHTML = `<div class="blocker-icon">${b.icon}</div><div class="blocker-name">${b.name}</div>`;
+    card.onclick = () => {
+      selectedBlocker = selectedBlocker === b.id ? null : b.id;
+      blockerGrid.querySelectorAll(".blocker-card").forEach(c => c.classList.toggle("selected", c.dataset.blocker === selectedBlocker));
+      renderGenLinks();
     };
+    blockerGrid.appendChild(card);
+  });
+
+  // Generate link
+  document.getElementById("generateLinkBtn").onclick = () => {
+    if (!selectedBlocker) return;
+    const customPath = document.getElementById("customPath").value.trim();
+    const origin = window.location.origin;
+    const encoded = __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com");
+    let link;
+    if (customPath) {
+      link = origin + "/" + customPath;
+    } else {
+      const rand = Math.random().toString(36).substring(2, 8);
+      link = origin + __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com") + "?d=" + rand;
+    }
+    // Create full proxy link
+    link = origin + __uv$config.prefix + __uv$config.encodeUrl("https://www.google.com");
+
+    genLinks.unshift({ url: link, blocker: selectedBlocker, ts: Date.now(), status: {} });
+    saveGenLinks();
+    renderGenLinks();
+    showToast("Link generated!");
   };
+
+  function showToast(msg) {
+    const toast = document.getElementById("copiedToast");
+    toast.textContent = msg;
+    toast.style.display = "block";
+    setTimeout(() => toast.style.display = "none", 2000);
+  }
+
+  function renderGenLinks() {
+    const section = document.getElementById("genLinksSection");
+    const list = document.getElementById("genLinksList");
+
+    // Filter links: hide those marked as broken for the selected blocker
+    let filtered = genLinks;
+    if (selectedBlocker) {
+      const blocked = blockerData[selectedBlocker] || [];
+      filtered = genLinks.filter(l => !blocked.includes(l.url));
+    }
+
+    if (genLinks.length === 0) { section.style.display = "none"; return; }
+    section.style.display = "";
+    list.innerHTML = "";
+
+    // Show count
+    const countEl = document.getElementById("linksLeftCount");
+    countEl.textContent = filtered.length + " link" + (filtered.length !== 1 ? "s" : "") + " available";
+
+    filtered.forEach((l, idx) => {
+      const card = document.createElement("div");
+      card.className = "gen-link-card";
+      const blockerName = BLOCKERS.find(b => b.id === l.blocker)?.name || l.blocker;
+      const statusForBlocker = l.status[selectedBlocker || l.blocker];
+
+      card.innerHTML = `
+        <div class="gen-link-top">
+          <div class="gen-link-url">${l.url}</div>
+          <div class="gen-link-meta">
+            <span class="gen-link-blocker">${blockerName}</span>
+          </div>
+        </div>
+        <div class="gen-link-actions">
+          <button class="copy-link-btn">Copy</button>
+          <button class="${statusForBlocker === 'works' ? 'works' : ''}" data-action="works">&#10003; Works</button>
+          <button class="${statusForBlocker === 'broken' ? 'broken' : ''}" data-action="broken">&#10007; Doesn't work</button>
+        </div>
+      `;
+
+      card.querySelector(".copy-link-btn").onclick = () => {
+        navigator.clipboard.writeText(l.url).then(() => showToast("Copied to clipboard!"));
+      };
+
+      card.querySelector(".gen-link-url").onclick = () => {
+        navigator.clipboard.writeText(l.url).then(() => showToast("Copied to clipboard!"));
+      };
+
+      card.querySelector("[data-action='works']").onclick = () => {
+        const blocker = selectedBlocker || l.blocker;
+        l.status[blocker] = "works";
+        // Remove from blocked list if it was there
+        if (blockerData[blocker]) {
+          blockerData[blocker] = blockerData[blocker].filter(u => u !== l.url);
+        }
+        saveGenLinks(); saveBlockerData(); renderGenLinks();
+      };
+
+      card.querySelector("[data-action='broken']").onclick = () => {
+        const blocker = selectedBlocker || l.blocker;
+        l.status[blocker] = "broken";
+        // Add to blocked list for this blocker
+        if (!blockerData[blocker]) blockerData[blocker] = [];
+        if (!blockerData[blocker].includes(l.url)) blockerData[blocker].push(l.url);
+        saveGenLinks(); saveBlockerData(); renderGenLinks();
+      };
+
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("clearLinksBtn").onclick = () => {
+    genLinks = [];
+    saveGenLinks();
+    renderGenLinks();
+  };
+
+  renderGenLinks();
 
   // ===== SETTINGS =====
   const CLOAKS = {
@@ -659,6 +891,11 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     classroom: { title: "Google Classroom", icon: "https://ssl.gstatic.com/classroom/favicon.png" },
     canvas: { title: "Dashboard", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" },
     khan: { title: "Khan Academy", icon: "https://cdn.kastatic.org/images/favicon.ico" },
+    clever: { title: "Clever | Portal", icon: "https://assets.clever.com/resource/favicon-32x32.png" },
+    edpuzzle: { title: "Edpuzzle", icon: "https://edpuzzle.imgix.net/favicons/favicon-32.png" },
+    schoology: { title: "Schoology", icon: "https://app.schoology.com/sites/all/themes/flavor_draft/favicon.ico" },
+    iready: { title: "i-Ready", icon: "https://cdn.i-ready.com/favicon.ico" },
+    ixl: { title: "IXL Learning", icon: "https://www.ixl.com/favicon.ico" },
   };
 
   document.querySelectorAll("#cloakOptions .cloak-btn").forEach(btn => {
@@ -685,14 +922,26 @@ html,body{height:100%;overflow:hidden;background:#0a0a0f;color:#e5e5e5;font-fami
     }
   } catch {}
 
-  // Panic key
-  let panicEnabled = false;
-  try { panicEnabled = localStorage.getItem("ms_panic") === "1"; } catch {}
+  // Panic key toggle
   const panicToggleBtn = document.getElementById("panicToggle");
-  function updatePanicBtn() { panicToggleBtn.textContent = panicEnabled ? "Disable Panic Key" : "Enable Panic Key"; panicToggleBtn.classList.toggle("active", panicEnabled); }
-  updatePanicBtn();
-  panicToggleBtn.onclick = () => { panicEnabled = !panicEnabled; try { localStorage.setItem("ms_panic", panicEnabled ? "1" : "0"); } catch {} updatePanicBtn(); };
+  function updatePanicToggle() { panicToggleBtn.classList.toggle("on", panicEnabled); }
+  updatePanicToggle();
+  panicToggleBtn.onclick = () => { panicEnabled = !panicEnabled; try { localStorage.setItem("ms_panic", panicEnabled ? "1" : "0"); } catch {} updatePanicToggle(); };
   document.getElementById("panicBtn").onclick = () => { window.location.href = "https://docs.google.com"; };
+
+  // Low performance mode
+  let lowPerf = false;
+  try { lowPerf = localStorage.getItem("ms_lowperf") === "1"; } catch {}
+  const lowPerfToggle = document.getElementById("lowPerfToggle");
+  function applyLowPerf() {
+    lowPerfToggle.classList.toggle("on", lowPerf);
+    if (lowPerf) {
+      document.documentElement.style.setProperty("--blur", "0px");
+      document.querySelectorAll("*").forEach(el => { el.style.animation = "none"; el.style.transition = "none"; });
+    }
+  }
+  applyLowPerf();
+  lowPerfToggle.onclick = () => { lowPerf = !lowPerf; try { localStorage.setItem("ms_lowperf", lowPerf ? "1" : "0"); } catch {} applyLowPerf(); };
 })();
 </script>
 </body>
